@@ -135,19 +135,24 @@
     schedule();
   }
 
-  const rosterQuery = document.querySelector('#member-name');
-  if (rosterQuery) {
-    const dir=document.querySelector('#directory');
+  const dir=document.querySelector('#directory');
+  if (dir) {
     const tabs=[...dir.querySelectorAll('[data-group-filter]')];
     const people=[...dir.querySelectorAll('[data-group]')];
     const panel=document.querySelector('.member-panel');
     const heading=dir.querySelector('.directory-head');
     const mobile=window.matchMedia('(max-width: 850px)');
-    let group=people[0]?.dataset.group || 'student';
-    let selected;
-    const tidy=s=>s.toLowerCase().normalize('NFC').replace(/[.\s-]/g,'');
+    const requested=new URLSearchParams(location.search).get('member');
+    let selected=people.find(row=>row.dataset.name===requested);
+    let group=selected?.dataset.group||people[0]?.dataset.group||'student';
     function activate(person,jump=false) {
       selected=person;
+      if(location.protocol!=='file:'){
+        const url=new URL(location.href);
+        if(person&&person!==people[0])url.searchParams.set('member',person.dataset.name);
+        else url.searchParams.delete('member');
+        history.replaceState(null,'',url);
+      }
       panel.hidden=!person;
       for(const row of people){
         const active=row===person;
@@ -162,16 +167,9 @@
         panel.scrollIntoView({block:'start'});
       }
     }
-    function showMembers(search=false){
-      const term=tidy(rosterQuery.value);
-      const matches=people.filter(p=>tidy(p.dataset.name).includes(term));
-      if(search && matches.length && !matches.some(p=>p.dataset.group===group))group=matches[0].dataset.group;
-      for(const tab of tabs){
-        const key=tab.dataset.groupFilter;
-        tab.setAttribute('aria-pressed',key===group);
-        tab.querySelector('span').textContent=matches.filter(p=>p.dataset.group===key).length;
-      }
-      for(const p of people) p.hidden=p.dataset.group!==group || !matches.includes(p);
+    function showMembers(){
+      for(const tab of tabs)tab.setAttribute('aria-pressed',tab.dataset.groupFilter===group);
+      for(const p of people)p.hidden=p.dataset.group!==group;
       const first=people.find(p=>!p.hidden);
       document.querySelector('#no-people').hidden=!!first;
       heading.hidden=!first;
@@ -180,17 +178,10 @@
       activate(selected && !selected.hidden?selected:first);
     }
     people.forEach(p=>p.addEventListener('click',()=>activate(p,true)));
-    rosterQuery.addEventListener('input',()=>showMembers(true));
     tabs.forEach(tab=>tab.addEventListener('click',()=>{
       group=tab.dataset.groupFilter;
-      if(tab.querySelector('span').textContent==='0')rosterQuery.value='';
       showMembers();
     }));
-    document.querySelector('#no-people button').addEventListener('click',()=>{
-      rosterQuery.value='';
-      showMembers();
-      rosterQuery.focus();
-    });
     document.querySelector('#to-directory').addEventListener('click',()=>{
       dir.scrollIntoView({block:'start'});
       selected?.focus({preventScroll:true});

@@ -209,7 +209,7 @@ input::placeholder,textarea::placeholder{color:#768398;font-weight:430}
 .note-row b{font-size:20px}
 .papers article,.projects>div{display:grid;gap:20px;padding:21px 0;grid-template-columns:72px minmax(0,1fr) auto}
 .pub-year{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.35}
-.pub-type,.area-meta{font-size:14px;font-weight:640;color:var(--blue)}
+.area-meta{font-size:14px;font-weight:640;color:var(--blue)}
 .papers h3{font-size:19px;font-weight:660;letter-spacing:-.025em;line-height:1.46;margin:4px 0 6px}
 .papers p,.projects p{color:var(--sub);font-size:15px}
 .papers .venue{font-size:14px;margin-top:2px;font-weight:430}
@@ -234,7 +234,6 @@ details[open] .i-out{transform:none}
 .areas .more{margin-top:auto}
 .projects{margin-top:24px}
 .projects>div{grid-template-columns:190px 1fr;align-items:baseline}
-.projects h3{font-size:19px}
 .projects p{margin-top:5px}
 .join-info,.submission{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:72px;align-items:start}
 .join-info h2,.guide h2{font-size:24px}
@@ -426,8 +425,6 @@ code{font-size:.92em}
 .directory,.member-panel{scroll-margin-top:calc(var(--header) + 14px);min-width:0}
 .directory{position:sticky;top:calc(var(--header) + 14px)}
 .directory-tools{gap:14px;justify-content:space-between;border-bottom:1px solid #cad6e9}
-.directory-tools .query{flex:0 1 135px;font-size:14px;height:35px;gap:5px;padding:6px 9px}
-.directory-tools input{font-size:14px}
 .directory-groups{gap:20px;white-space:nowrap}
 .directory-groups button{font-size:18px;color:var(--sub);font-weight:640;padding-block:11px;border-bottom:3px solid transparent;margin-bottom:-1px}
 .directory-groups button span{font-size:15px;margin-left:2px}
@@ -456,13 +453,9 @@ button.member-line:hover{background:#f5f9ff}
 .member-entries{margin:0;padding:0;list-style:none}
 .member-entries li{padding:17px 0;border-bottom:1px solid var(--rule)}
 .entry-meta{gap:10px;color:var(--sub);font-size:13px;line-height:1.6;font-weight:570}
-.entry-meta time{font-variant-numeric:tabular-nums;color:#495977;font-weight:650}
-.entry-meta time+span{display:flex;align-items:center;gap:10px}
-.entry-meta time+span:before{content:"";height:11px;width:1px;background:#d4deed}
 .entry-meta .lead-author,.entry-meta .co-author{border-radius:4px;font-size:12px;padding:1px 7px}
 .entry-meta .lead-author{background:#e5f0ff;color:#0e55cf;font-weight:690}
 .entry-meta .co-author{color:#5e6c80;background:#f2f5f9}
-.member-entries h3{font-size:17px;font-weight:650;line-height:1.52;letter-spacing:-.025em;margin-top:5px}
 .entry-title .i{width:15px;margin-left:2px;color:var(--blue)}
 .member-entries p,.no-entries{font-size:14px;color:#64738a;margin-top:4px}
 .entry-links{gap:16px;margin-top:7px;font-size:14px;font-weight:580;color:var(--blue)}
@@ -490,7 +483,6 @@ button.member-line:hover{background:#f5f9ff}
   .member-title h2{font-size:24px}
   .member-totals{gap:9px}
   .member-totals span+span{padding-left:9px}
-  .member-entries h3{font-size:16px}
   .member-entries p{font-size:13px}
 }
 @media(max-width:665px){
@@ -506,7 +498,6 @@ button.member-line:hover{background:#f5f9ff}
   .directory-groups{gap:12px}
   .directory-groups button{font-size:16px}
   .directory-groups button span{font-size:14px}
-  .directory-tools .query{flex-basis:120px}
   .member-line strong{font-size:15px}
   .member-line b{font-size:14px}
   .member-line b span{font-size:12px}
@@ -519,7 +510,6 @@ button.member-line:hover{background:#f5f9ff}
   .member-line .i{display:none}
   .directory-tools{gap:8px}
   .directory-groups{gap:10px}
-  .directory-tools .query{flex-basis:103px}
 }
 /* Results filters and yearly statistics */
 .result-tools,.year-pair{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}
@@ -533,24 +523,6 @@ button.member-line:hover{background:#f5f9ff}
 .result-filters button{padding-inline:12px}
 .result-filters span{font-variant-numeric:tabular-nums;font-size:14px;margin-left:4px;color:var(--muted)}
 .result-filters [aria-pressed=true] span{color:inherit}
-.breakdown{margin:0;border:none}
-.breakdown summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;background:#f4f7fc;border-radius:9px;margin-bottom:16px}
-.totals,.table-toggle{display:flex;align-items:center;gap:8px}
-.totals{font-size:15px;color:var(--sub);gap:0;font-variant-numeric:tabular-nums;line-height:1.4}
-.totals>span+span{padding-left:20px;margin-left:20px;border-left:1px solid #d3dcea}
-#result-period{font-weight:640;color:var(--ink)}
-.totals b{color:var(--ink);font-size:18px;font-weight:690;margin-inline:4px 2px}
-#total-results,.table-toggle{color:#0c55d5}
-.table-toggle{font-size:14px;font-weight:620}
-.breakdown[open] .table-scroll{margin-bottom:26px}
-.table-scroll{overflow:auto}
-.table-scroll table{border-collapse:collapse;min-width:660px;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
-.table-scroll caption{font-size:14px;text-align:left;margin:10px 0;color:var(--sub)}
-.table-scroll th,.table-scroll td{border-bottom:1px solid var(--rule);padding:9px;text-align:center}
-.table-scroll thead{background:var(--pale)}
-.table-scroll button{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
-.table-scroll tr>th:first-child{position:sticky;left:0;background:white}
-.table-scroll thead tr>th:first-child{background:var(--pale)}
 .result-links{display:flex;align-items:flex-end;flex-direction:column;justify-content:center;gap:10px}
 .result-links .source-link{align-self:initial;font-size:14px}
 @media(max-width:980px){
@@ -577,43 +549,73 @@ button.member-line:hover{background:#f5f9ff}
   .result-filters button{font-size:13px;padding:6px 8px;min-height:34px}
   .result-filters span{font-size:12px;margin-left:2px}
   .result-tools{gap:10px}
-  .breakdown summary{padding:11px 12px;gap:6px}
-  .totals{font-size:13px;display:grid;grid-template-columns:auto auto;gap:3px 10px}
-  #result-period{grid-column:1/-1}
-  .totals>span+span{padding:0;margin:0;border:0}
-  .totals b{font-size:15px;margin-inline:1px}
-  .table-toggle{font-size:13px;gap:4px}
   .result-links{grid-area:1/2;flex-direction:row;gap:12px}
-  .pub-type{margin-bottom:7px}
 }
 
 
+/* Research periods and recruitment notice */
+.project-heading,[data-project-group] h3,.result-summary,.result-group h2,.member-year h3,.member-kind h4{display:flex;align-items:center;gap:10px}
+.project-heading,.result-summary{justify-content:space-between}
+#project-month,.result-summary{font-size:15px;color:var(--sub);font-variant-numeric:tabular-nums}
+[data-project-group]{margin-top:35px}
+[data-project-group] h3:before{content:"";height:10px;width:10px;background:#8897ac;border-radius:50%}
+[data-project-group=active] h3:before{background:#098263;box-shadow:0 0 0 4px #e1f6ef;margin-left:4px}
+[data-project-group=future] h3:before{background:var(--blue)}
+[data-count],.member-year h3 span,.member-kind h4 span,.result-group h2 span{color:var(--sub);font-size:14px;letter-spacing:0;font-weight:530}
+.projects{margin-top:13px}
+.projects h4,.member-kind h4,.member-entries h5{margin:0;line-height:1.48;letter-spacing:-.024em}
+.projects h4{font-size:18px;font-weight:650}
+[data-project-group=active] .projects>div>span{color:#08765a;font-weight:610}
+.recruit-notice{margin-top:28px;background:#f4f8ff;padding:25px 27px;border-radius:14px;border-left:4px solid var(--blue)}
+.apply-state{display:inline-block;font-size:14px;color:var(--sub);font-weight:630}
+.apply-state[data-status=active]{color:#007454}
+.apply-state[data-status=future]{color:var(--blue)}
+.recruit-notice h3{margin-top:5px;font-size:23px}
+.join-info .recruit-notice p{margin:7px 0 19px;font-size:15px}
+.recruit-notice .button{width:fit-content}
+.join-info .actions{flex-wrap:wrap;margin-top:22px;gap:12px 24px}
+/* Individual records */
+.member-year{margin-top:27px}
+.member-year h3{font-size:21px;padding-bottom:10px;border-bottom:1px solid #b7c8df}
+.member-kind h4{background:#f3f7fe;color:#114eb1;padding:9px 13px;font-size:15px;font-weight:680}
+.member-kind h4 span{font-size:13px;color:#526680}
+.member-kind+.member-kind{margin-top:12px}
+.member-entries li{padding:14px 12px}
+.member-entries h5{font-size:16px;font-weight:630}
+.entry-meta{margin-bottom:5px}
+.entry-meta:empty{display:none}
+/* Type-first research output */
 .result-tools{scroll-margin-top:calc(var(--header) + 18px)}
-.student-filter select{width:154px}
-.report-choices{display:flex;gap:5px;margin:14px 0 4px}
-.report-choices button{padding:8px 13px;font-size:14px;border-radius:7px;font-weight:600;color:var(--sub)}
-.report-choices [aria-pressed=true]{background:#e9f1ff;color:#104cbd}
-#student-report table{min-width:max(860px,100%)}
-#student-report td{padding:5px 8px;color:#8091a9}
-#student-report button{min-width:32px;min-height:31px;font-weight:620}
-#student-report td:nth-child(2){background:#f6f9fd}
-#student-report .selected-student>*{background:#e8f2ff}
-@media(max-width:920px){
-  .result-tools .query{min-width:200px}
-  .result-tools .student-filter{flex:1}
-  .student-filter select{width:100%}
-  .result-tools .year-pair{width:auto;flex:2}
-  .result-tools .year-pair label{flex:1}
-  .year-pair select{width:100%;min-width:0}
+.student-filter select,.period-filter select{width:154px}
+.result-summary{border-top:1px solid var(--rule);padding:14px 0;gap:8px;flex-wrap:wrap}
+#result-period{color:var(--sub);font-weight:540}
+#all-results,.result-links button{color:#1454bf;font-weight:580;font-size:14px}
+#all-results:hover,.result-links button:hover{text-decoration:underline;text-underline-offset:4px}
+.result-group{margin:24px 0 49px}
+.result-group h2{font-size:24px;line-height:1.4;margin-bottom:12px}
+.result-group h2 span{color:#1550b8;background:#eff5ff;border-radius:6px;padding:3px 9px;font-weight:630}
+.result-group .papers{border-top:2px solid #233753}
+.papers h3{margin-top:0}
+.result-links button{white-space:nowrap;font-size:13px;color:#516781}
+.result-links:empty{display:none}
+.result-tools .query{flex:1 1 210px;min-width:0}
+.result-tools input{min-width:0}
+@media(max-width:860px){
+  .result-tools .year-pair{order:3;flex-basis:100%}
+  .result-tools .query{max-width:none}
 }
-@media(max-width:790px){
-  .result-tools .year-pair{flex:1 1 56%}
-  .result-tools .query{flex:1 1 75%;min-width:0}
-  .result-tools .student-filter{flex:1 1 26%;min-width:0}
-  .result-tools select{font-size:14px;padding-inline:6px}
-}
-@media(max-width:470px){
-  .result-tools .year-pair{gap:3px}
-  .table-toggle{font-size:12px;gap:3px}
-  .totals{gap:3px 6px}
+@media(max-width:720px){
+  .result-tools .student-filter,.result-tools .period-filter{flex:1 1 44%;min-width:0}
+  .result-tools select{width:100%;font-size:15px}
+  .result-tools .query{order:4;flex:1 1 70%;min-width:0}
+  .result-tools .clear-results{order:5}
+  .result-summary{font-size:14px}
+  #all-results{font-size:13px}
+  .result-group{margin:15px 0 35px}
+  .result-group h2,.recruit-notice h3{font-size:21px}
+  .result-group .papers article{padding-block:17px}
+  .recruit-notice{padding:20px}
+  .member-entries li{padding-inline:4px}
+  .projects h4{font-size:17px}
+  .projects>div>span{grid-column:1/-1}
 }
