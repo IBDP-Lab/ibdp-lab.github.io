@@ -587,3 +587,33 @@ button.member-line:hover{background:#f5f9ff}
   .pub-type{margin-bottom:7px}
 }
 
+
+.result-tools{scroll-margin-top:calc(var(--header) + 18px)}
+.student-filter select{width:154px}
+.report-choices{display:flex;gap:5px;margin:14px 0 4px}
+.report-choices button{padding:8px 13px;font-size:14px;border-radius:7px;font-weight:600;color:var(--sub)}
+.report-choices [aria-pressed=true]{background:#e9f1ff;color:#104cbd}
+#student-report table{min-width:max(860px,100%)}
+#student-report td{padding:5px 8px;color:#8091a9}
+#student-report button{min-width:32px;min-height:31px;font-weight:620}
+#student-report td:nth-child(2){background:#f6f9fd}
+#student-report .selected-student>*{background:#e8f2ff}
+@media(max-width:920px){
+  .result-tools .query{min-width:200px}
+  .result-tools .student-filter{flex:1}
+  .student-filter select{width:100%}
+  .result-tools .year-pair{width:auto;flex:2}
+  .result-tools .year-pair label{flex:1}
+  .year-pair select{width:100%;min-width:0}
+}
+@media(max-width:790px){
+  .result-tools .year-pair{flex:1 1 56%}
+  .result-tools .query{flex:1 1 75%;min-width:0}
+  .result-tools .student-filter{flex:1 1 26%;min-width:0}
+  .result-tools select{font-size:14px;padding-inline:6px}
+}
+@media(max-width:470px){
+  .result-tools .year-pair{gap:3px}
+  .table-toggle{font-size:12px;gap:3px}
+  .totals{gap:3px 6px}
+}

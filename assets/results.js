@@ -12,9 +12,9 @@ const Results = (() => {
     }
     return totals;
   }
-  function filter(items,{from,to,type='',role='',q=''}) {
+  function filter(items,{from,to,type='',role='',q='',student=''}) {
     const term=normalize(q);
-    const selected = items.filter(i=>i.year>=from && i.year<=to && i.text.includes(term) && (!role || i.role===role));
+    const selected = items.filter(i=>i.year>=from && i.year<=to && i.text.includes(term) && (!student || i.students?.includes(student)) && (!role || i.role===role));
     const results = selected.filter(i=>!type || i.type===type);
     const byYear = new Map();
     for(const item of results) {
