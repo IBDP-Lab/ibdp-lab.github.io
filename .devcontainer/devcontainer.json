@@ -1,0 +1,30 @@
+{
+  "name": "IBDP Lab 홈페이지 관리",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm",
+  "forwardPorts": [
+    8740
+  ],
+  "portsAttributes": {
+    "8740": {
+      "label": "홈페이지 관리",
+      "onAutoForward": "openBrowser",
+      "protocol": "http"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "repositories": {
+        "IBDP-Lab/homepage-admin": {
+          "permissions": {
+            "contents": "write"
+          }
+        }
+      }
+    }
+  },
+  "postStartCommand": [
+    "bash",
+    "-ec",
+    "umask 077\ntest \"${CODESPACES:-}\" = true || exit 0\nexport GIT_TERMINAL_PROMPT=0\nruntime=$(mktemp -d /tmp/ibdp-launch.XXXXXXXX)\ngit clone -q --filter=blob:none --no-checkout --depth=1 --single-branch -b main https://github.com/IBDP-Lab/homepage-admin.git \"$runtime\" || { echo 'IBDP-Lab/homepage-admin 접근 승인이 필요합니다.' >&2; exit 1; }\ncd \"$runtime\"\ngit checkout -q HEAD -- scripts\nnohup env PORT=8740 node scripts/manage.mjs </dev/null >/tmp/ibdp-admin.log 2>&1 &"
+  ]
+}
