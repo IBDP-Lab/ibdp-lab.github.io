@@ -116,7 +116,7 @@
       toggle.classList.toggle('playing',playing);
       toggle.setAttribute('aria-label',playing?'사진 자동 재생 일시정지':'사진 자동 재생');
       if(playing && !document.hidden && !dialog.open && !hover && !grid.querySelector(':focus-visible'))
-        timer=setInterval(tick,4200);
+        timer=setInterval(tick,3500);
     }
     for(const cell of cells)cell.onclick=()=>{
       display(Number(cell.dataset.index));dialog.showModal();schedule();
