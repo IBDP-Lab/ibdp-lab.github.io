@@ -6,12 +6,13 @@
   <title>구성원 | IBDP Lab | 지능형 빅데이터 처리 연구실</title>
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="국립창원대학교 컴퓨터공학과 지능형 빅데이터 처리 연구실. 대규모 그래프를 실시간으로 처리하는 기술을 연구합니다. 논문 간 인용 관계를 학습해 관련 논문을 추천하고, 여러 관측소의 데이터를 분석해 지하수 수위를 예측합니다.">
-  <link rel="icon" href="assets/ibdp-emblem.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   
   
   
+  <script src="assets/blogs.js" defer></script>
   <script src="assets/site.js" defer></script>
 </head>
 <body class="page-people">
@@ -26,7 +27,7 @@
       <a href="works.html">학생 성과</a>
       <a href="news.html">연구실 소식</a>
     </nav>
-    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div></header>
   <main id="main" class="wrap interior"><div class="people-heading">
@@ -42,7 +43,7 @@
         <div class="directory-groups"><button type="button" data-group-filter="student" aria-pressed="true">연구생 <span>10</span></button><button type="button" data-group-filter="alumni" aria-pressed="false">졸업생 <span>13</span></button></div>
         <label class="query"><svg aria-hidden="true" class="i i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></svg><input id="member-name" type="search" placeholder="이름 검색" aria-label="구성원 이름 검색"></label>
       </div>
-      <div class="member-line directory-head" aria-hidden="true"><span>이름</span><span>과정 · 학년</span><span>실적</span><span>주저자</span></div>
+      <div class="member-line directory-head" aria-hidden="true"><span>이름</span><span>과정 · 학년/학기</span><span>실적</span><span>주저자</span></div>
       <div class="directory-rows"><button type="button" class="member-line" data-group="student" data-name="우도경 Woo Dogyeong" aria-pressed="true" aria-controls="member-0">
       <strong>우도경</strong><span>석사과정 · 3학기</span><b>9<span>건</span></b><b>4<span>편</span></b><svg aria-hidden="true" class="i i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
     </button><button type="button" class="member-line" data-group="student" data-name="김태수 Kim Taesu" aria-pressed="false" aria-controls="member-1">
@@ -91,7 +92,7 @@
       <strong>강지윤</strong><span>2023년 졸업</span><b>5<span>건</span></b><b>2<span>편</span></b><svg aria-hidden="true" class="i i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
     </button></div>
       <div class="empty" id="no-people" hidden>일치하는 구성원이 없습니다. <button class="more" type="button">전체 보기</button></div>
-      <p class="directory-caption">주저자는 학술지와 학술대회 논문의 제1저자 및 공동 제1저자입니다.</p>
+      <p class="directory-caption">주저자 수는 제1저자와 공동 제1저자 논문을 합산합니다.</p>
     </section>
     <section class="member-panel" aria-label="개인별 실적">
       <button type="button" id="to-directory"><svg aria-hidden="true" class="i i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg> 명단 보기</button>
@@ -99,7 +100,12 @@
     <header class="member-title">
       <div><h2 id="person-0">우도경</h2><span lang="en">Woo Dogyeong</span><p>석사과정 · 3학기</p></div>
       <div class="member-totals"><span>실적 <b>9</b>건</span><span>주저자 <b>4</b>편</span></div>
-    </header>
+    </header><div class="blog-entry" data-feed="https://woodk3268.tistory.com/rss">
+    <a class="blog-owner" href="https://woodk3268.tistory.com/" target="_blank" rel="noopener noreferrer">블로그 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <span class="blog-kind">최신글</span>
+    <a class="blog-post" href="https://woodk3268.tistory.com/329" target="_blank" rel="noopener noreferrer">시간이 흘러도 변하지 않는 것 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <time datetime="2026-12-12">2026.12.12</time>
+  </div>
     <ul class="member-entries"><li><div class="entry-meta"><time>2026</time><span>학술대회</span><span class="lead-author">주저자</span></div>
     <h3>감염병 변이 표현의 세분화된 정규화 기반 다중 소스 지식그래프 구축</h3><p>한국컴퓨터종합학술대회 (KCC 2026)</p></li><li><div class="entry-meta"><time>2026</time><span>학술대회</span><span class="lead-author">주저자</span></div>
     <h3>인수공통감염병 예측을 위한 강화학습 기반 감염병 이벤트 지식그래프 구축 연구</h3><p>한국콘텐츠학회 학술대회</p></li><li><div class="entry-meta"><time>2026</time><span>학술대회</span><span class="co-author">공동저자</span></div>
@@ -466,6 +472,5 @@
     <div class="foot-top"><div><a class="brand" href="index.html" aria-label="IBDP Lab 홈"><img src="assets/ibdp-logo.jpg" width="1181" height="391" alt="IBDP Lab"></a><p>국립창원대학교 컴퓨터공학과<br>지능형 빅데이터 처리 연구실</p></div>
     <address>경남 창원시 의창구 창원대학로 20<br>제5공학관 509호 (55-509)<br><a href="mailto:dojinchoi@changwon.ac.kr">dojinchoi@changwon.ac.kr</a> &nbsp; · &nbsp; <a href="tel:055-213-3817">055-213-3817</a></address>
     <div class="quick"><a class="" href="https://www.google.com/calendar/embed?src=3720901a5aaec1d49cdbafcf880668ac07a81a377b3b881699479e3d4b3436a9%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener noreferrer">연구실 일정 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://sites.google.com/view/ibdp-lab/" target="_blank" rel="noopener noreferrer">이전 홈페이지 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="submit.html">성과 등록 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
-    <div class="foot-bottom">© IBDP Lab · 국립창원대학교</div>
   </div></footer>
 </body></html>

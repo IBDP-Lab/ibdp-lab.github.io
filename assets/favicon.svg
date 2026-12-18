@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="250 2 706 706">
+  <title>IBDP Lab</title>
+  <style>g{fill:#06579f}@media(prefers-color-scheme:dark){g{fill:#76baff}}</style>
+  <g>
+    <path d="M367 164 550 56Q548 86 572 105L392 208Q389 178 367 164ZM314 258Q341 273 368 258V469Q341 454 314 469ZM395 519Q393 548 368 565L578 686V445L501 387 578 328V143L524 170V301L408 382 524 464V593Z"/>
+    <path d="M633 104Q658 86 658 56L842 164Q815 181 810 208ZM839 258Q866 273 893 258V469Q866 454 839 469ZM810 521Q812 550 838 565L634 686V143L688 170V593Z"/>
+    <circle cx="604" cy="61" r="38"/><circle cx="341" cy="211" r="38"/><circle cx="865" cy="211" r="38"/>
+    <circle cx="341" cy="516" r="38"/><circle cx="865" cy="516" r="38"/>
+  </g>
+</svg>

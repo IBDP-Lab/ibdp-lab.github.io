@@ -1,0 +1,51 @@
+name: Refresh student blogs
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: student-blog-cache
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+      - name: Load the previous snapshot
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/blog-feed >/dev/null; then
+            git fetch --depth=1 origin refs/heads/blog-feed:refs/remotes/origin/blog-feed
+            git show origin/blog-feed:latest.json > latest.json
+          else
+            test "$?" = 2
+            echo '{}' > latest.json
+          fi
+      - name: Check public RSS and Atom feeds
+        run: python3 .github/refresh_blogs.py
+      - name: Publish only the feed snapshot, without changing main
+        shell: bash
+        run: |
+          set -eu
+          parent=()
+          if git rev-parse -q --verify origin/blog-feed >/dev/null; then
+            if git show origin/blog-feed:latest.json | cmp -s - latest.json; then
+              echo "No post changes."
+              exit 0
+            fi
+            parent=(-p origin/blog-feed)
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w latest.json)
+          tree=$(printf '100644 blob %s\tlatest.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh student blog links')
+          git push origin "$commit:refs/heads/blog-feed"

@@ -6,12 +6,13 @@
   <title>성과 등록 | IBDP Lab | 지능형 빅데이터 처리 연구실</title>
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="국립창원대학교 컴퓨터공학과 지능형 빅데이터 처리 연구실. 대규모 그래프를 실시간으로 처리하는 기술을 연구합니다. 논문 간 인용 관계를 학습해 관련 논문을 추천하고, 여러 관측소의 데이터를 분석해 지하수 수위를 예측합니다.">
-  <link rel="icon" href="assets/ibdp-emblem.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   
   <script src="assets/works.js" defer></script><script src="assets/submit.js" defer></script>
   
+
   <script src="assets/site.js" defer></script>
 </head>
 <body class="page-submit">
@@ -26,10 +27,10 @@
       <a href="works.html" aria-current="page">학생 성과</a>
       <a href="news.html">연구실 소식</a>
     </nav>
-    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div></header>
-  <main id="main" class="wrap interior"><div class="page-heading"><div><div class="overline">Submit a Project</div><h1>성과 등록</h1><p>공개된 자료의 링크를 입력해 홈페이지에 올릴 성과 파일을 만드세요.</p></div><a class="more" href="works.html">학생 성과 목록 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="submission">
+  <main id="main" class="wrap interior"><div class="page-heading"><div><div class="overline">Submit a Project</div><h1>성과 등록</h1></div><a class="more" href="works.html">학생 성과 목록 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div><div class="submission">
     <form id="submit-work">
       <label>성과 제목<input name="title" maxlength="90" placeholder="프로젝트 또는 모델 이름" required></label>
       <div class="pair"><label>참여자<input name="authors" maxlength="180" placeholder="쉼표로 구분한 이름" required></label><label>공개 월<input name="date" type="month" placeholder="YYYY-MM" required></label></div>
@@ -47,14 +48,13 @@
       </div>
       <h2>등록 방법</h2>
       <ol><li>내용과 링크를 확인한 뒤 JSON 파일을 저장합니다.</li>
-      <li>홈페이지 GitHub 저장소의 <code>content/works/</code> 폴더에 파일을 올리고 변경 요청(Pull Request)을 만듭니다.</li>
-      <li>담당자가 검토하고 main 브랜치에 병합하면 홈페이지가 자동으로 갱신됩니다.</li></ol>
-      <p>이 폼은 브라우저 안에서만 작동합니다. 비공개 자료와 개인 연락처는 입력하지 마세요.</p>
+      <li>저장한 파일을 연구실 담당자에게 전달하세요.</li>
+      <li>담당자가 참여자와 공개 링크를 확인한 뒤 홈페이지에 게시합니다.</li></ol>
+      <p>파일은 자동으로 전송되지 않습니다. 비공개 자료와 개인 연락처는 입력하지 마세요.</p>
     </div></div></main>
   <footer><div class="wrap">
     <div class="foot-top"><div><a class="brand" href="index.html" aria-label="IBDP Lab 홈"><img src="assets/ibdp-logo.jpg" width="1181" height="391" alt="IBDP Lab"></a><p>국립창원대학교 컴퓨터공학과<br>지능형 빅데이터 처리 연구실</p></div>
     <address>경남 창원시 의창구 창원대학로 20<br>제5공학관 509호 (55-509)<br><a href="mailto:dojinchoi@changwon.ac.kr">dojinchoi@changwon.ac.kr</a> &nbsp; · &nbsp; <a href="tel:055-213-3817">055-213-3817</a></address>
     <div class="quick"><a class="" href="https://www.google.com/calendar/embed?src=3720901a5aaec1d49cdbafcf880668ac07a81a377b3b881699479e3d4b3436a9%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener noreferrer">연구실 일정 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://sites.google.com/view/ibdp-lab/" target="_blank" rel="noopener noreferrer">이전 홈페이지 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="submit.html">성과 등록 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
-    <div class="foot-bottom">© IBDP Lab · 국립창원대학교</div>
   </div></footer>
 </body></html>

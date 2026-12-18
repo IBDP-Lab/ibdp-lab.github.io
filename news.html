@@ -6,12 +6,13 @@
   <title>연구실 소식 | IBDP Lab | 지능형 빅데이터 처리 연구실</title>
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="국립창원대학교 컴퓨터공학과 지능형 빅데이터 처리 연구실. 대규모 그래프를 실시간으로 처리하는 기술을 연구합니다. 논문 간 인용 관계를 학습해 관련 논문을 추천하고, 여러 관측소의 데이터를 분석해 지하수 수위를 예측합니다.">
-  <link rel="icon" href="assets/ibdp-emblem.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   
   
   
+
   <script src="assets/site.js" defer></script>
 </head>
 <body class="page-news">
@@ -26,10 +27,10 @@
       <a href="works.html">학생 성과</a>
       <a href="news.html" aria-current="page">연구실 소식</a>
     </nav>
-    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div></header>
-  <main id="main" class="wrap interior"><div class="page-heading"><div><div class="overline">Lab News</div><h1>연구실 소식</h1><p>연구실의 학술 활동과 수상 소식, 함께한 순간을 전합니다.</p></div><a class="button" href="https://www.google.com/calendar/embed?src=3720901a5aaec1d49cdbafcf880668ac07a81a377b3b881699479e3d4b3436a9%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener noreferrer">연구실 일정 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><section class="searchable" data-limit="12" aria-label="목록 검색">
+  <main id="main" class="wrap interior"><div class="page-heading"><div><div class="overline">Lab News</div><h1>연구실 소식</h1></div><a class="button" href="https://www.google.com/calendar/embed?src=3720901a5aaec1d49cdbafcf880668ac07a81a377b3b881699479e3d4b3436a9%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener noreferrer">연구실 일정 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><section class="searchable" data-limit="12" aria-label="목록 검색">
     <div class="tools">
       <div class="filters" aria-label="유형별 보기">
       <button data-filter="" aria-pressed="true">전체</button><button data-filter="수상" aria-pressed="false">수상</button><button data-filter="선정" aria-pressed="false">선정</button><button data-filter="행사" aria-pressed="false">행사</button><button data-filter="학회" aria-pressed="false">학회</button><button data-filter="협약" aria-pressed="false">협약</button>
@@ -44,27 +45,296 @@
     <div class="empty" hidden>검색 결과가 없습니다. <button class="more" id="reset">전체 보기</button></div>
     <button class="button more-rows" hidden>더 보기 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></button>
   </section><div class="album"><div><h2>연구실 사진첩</h2><a class="more" href="https://sites.google.com/view/ibdp-lab/" target="_blank" rel="noopener noreferrer">이전 행사 기록 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div><section class="gallery" aria-label="연구실 사진" aria-roledescription="슬라이드 쇼">
-    <div class="slides" aria-live="polite"><figure >
-      <img src="assets/photos/graduation-26.jpg" alt="학위수여식을 마친 졸업생과 연구실 구성원 단체 사진" loading="eager" width="1080" height="810">
+    <div class="slides" aria-live="polite"><figure aria-hidden="false">
+      <img src="assets/photos/graduation-26.jpg" alt="학위수여식을 마친 졸업생과 연구실 구성원 단체 사진" fetchpriority="high">
       <figcaption><b>2026년 8월 학위수여식</b><span>2026.08.21</span></figcaption>
-    </figure><figure hidden>
-      <img src="assets/photos/kocon-26.jpg" alt="목포대학교에서 감염병 이벤트 지식그래프 연구를 발표하는 모습" loading="lazy" width="1080" height="810">
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-graduation-01.jpg" alt="2026년 8월 학위수여식 행사 사진 2" loading="lazy">
+      <figcaption><b>2026년 8월 학위수여식</b><span>2026.08.21</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kcc-02.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2026.06.24–26</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kcc-03.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 2" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2026.06.24–26</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kcc-04.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 3" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2026.06.24–26</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kcc-05.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 4" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2026.06.24–26</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kcc-06.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 5" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2026.06.24–26</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kocon-07.jpg" alt="한국콘텐츠학회 종합학술대회 행사 사진 1" loading="lazy">
       <figcaption><b>한국콘텐츠학회 종합학술대회</b><span>2026.05.22–23</span></figcaption>
-    </figure><figure hidden>
-      <img src="assets/photos/iccc-25.jpg" alt="다변량 시계열 예측 연구를 소개하는 오민정 연구원" loading="lazy" width="1080" height="810">
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kocon-08.jpg" alt="한국콘텐츠학회 종합학술대회 행사 사진 2" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 종합학술대회</b><span>2026.05.22–23</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-kocon-09.jpg" alt="한국콘텐츠학회 종합학술대회 행사 사진 3" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 종합학술대회</b><span>2026.05.22–23</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/kocon-26.jpg" alt="목포대학교에서 감염병 이벤트 지식그래프 연구를 발표하는 모습" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 종합학술대회</b><span>2026.05.22–23</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-aimers-11.jpg" alt="LG Aimers 오프라인 해커톤 · 서울 행사 사진 1" loading="lazy">
+      <figcaption><b>LG Aimers 오프라인 해커톤 · 서울</b><span>2026.04.04–05</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-aimers-12.jpg" alt="LG Aimers 오프라인 해커톤 · 서울 행사 사진 2" loading="lazy">
+      <figcaption><b>LG Aimers 오프라인 해커톤 · 서울</b><span>2026.04.04–05</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-aimers-14.jpg" alt="LG Aimers 오프라인 해커톤 · 서울 행사 사진 3" loading="lazy">
+      <figcaption><b>LG Aimers 오프라인 해커톤 · 서울</b><span>2026.04.04–05</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2026-graduation-15.jpg" alt="2026년 2월 학위수여식 행사 사진 1" loading="lazy">
+      <figcaption><b>2026년 2월 학위수여식</b><span>2026.02.13</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/iccc-25.jpg" alt="다변량 시계열 예측 연구를 소개하는 오민정 연구원" loading="lazy">
       <figcaption><b>ICCC 2025 대만 학회 발표</b><span>2025.12.18–20</span></figcaption>
-    </figure><figure hidden>
-      <img src="assets/photos/kdbc-25.jpg" alt="동물병원 수술 생체 신호 분석 연구를 발표하는 모습" loading="lazy" width="1080" height="810">
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-iccc-17.jpg" alt="ICCC 2025 · 대만 행사 사진 2" loading="lazy">
+      <figcaption><b>ICCC 2025 · 대만</b><span>2025.12.18–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-iccc-18.jpg" alt="ICCC 2025 · 대만 행사 사진 3" loading="lazy">
+      <figcaption><b>ICCC 2025 · 대만</b><span>2025.12.18–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-iccc-19.jpg" alt="ICCC 2025 · 대만 행사 사진 4" loading="lazy">
+      <figcaption><b>ICCC 2025 · 대만</b><span>2025.12.18–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-iccc-20.jpg" alt="ICCC 2025 · 대만 행사 사진 5" loading="lazy">
+      <figcaption><b>ICCC 2025 · 대만</b><span>2025.12.18–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-iccc-21.jpg" alt="ICCC 2025 · 대만 행사 사진 6" loading="lazy">
+      <figcaption><b>ICCC 2025 · 대만</b><span>2025.12.18–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kdbc-22.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 1" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 경주</b><span>2025.11.07–08</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kdbc-23.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 2" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 경주</b><span>2025.11.07–08</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/kdbc-25.jpg" alt="동물병원 수술 생체 신호 분석 연구를 발표하는 모습" loading="lazy">
       <figcaption><b>한국데이터베이스학술대회</b><span>2025.11.07–08</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kdbc-25.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 4" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 경주</b><span>2025.11.07–08</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kdbc-26.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 5" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 경주</b><span>2025.11.07–08</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-workshop-27.jpg" alt="연구실 워크숍 · 부산 기장 행사 사진 1" loading="lazy">
+      <figcaption><b>연구실 워크숍 · 부산 기장</b><span>2025.08.28–29</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kcc-28.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2025.07.01–04</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kocon-29.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 1" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 제주대학교</b><span>2025.05.16–17</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kocon-30.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 2" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 제주대학교</b><span>2025.05.16–17</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kocon-31.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 3" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 제주대학교</b><span>2025.05.16–17</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kocon-32.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 4" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 제주대학교</b><span>2025.05.16–17</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-kocon-33.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 5" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 제주대학교</b><span>2025.05.16–17</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-xian-34.jpg" alt="MOU 기업 연계 출장 · 중국 시안 행사 사진 1" loading="lazy">
+      <figcaption><b>MOU 기업 연계 출장 · 중국 시안</b><span>2025.03.11–14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-xian-35.jpg" alt="MOU 기업 연계 출장 · 중국 시안 행사 사진 2" loading="lazy">
+      <figcaption><b>MOU 기업 연계 출장 · 중국 시안</b><span>2025.03.11–14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-graduation-36.jpg" alt="2025년 2월 학위수여식 행사 사진 1" loading="lazy">
+      <figcaption><b>2025년 2월 학위수여식</b><span>2025.02.14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-graduation-37.jpg" alt="2025년 2월 학위수여식 행사 사진 2" loading="lazy">
+      <figcaption><b>2025년 2월 학위수여식</b><span>2025.02.14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-graduation-38.jpg" alt="2025년 2월 학위수여식 행사 사진 3" loading="lazy">
+      <figcaption><b>2025년 2월 학위수여식</b><span>2025.02.14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-graduation-39.jpg" alt="2025년 2월 학위수여식 행사 사진 4" loading="lazy">
+      <figcaption><b>2025년 2월 학위수여식</b><span>2025.02.14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-graduation-40.jpg" alt="2025년 2월 학위수여식 행사 사진 5" loading="lazy">
+      <figcaption><b>2025년 2월 학위수여식</b><span>2025.02.14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2025-graduation-41.jpg" alt="2025년 2월 학위수여식 행사 사진 6" loading="lazy">
+      <figcaption><b>2025년 2월 학위수여식</b><span>2025.02.14</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-iccc-42.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 1" loading="lazy">
+      <figcaption><b>ICCC 2024 · 베트남 다낭</b><span>2024.12.17–19</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-iccc-43.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 2" loading="lazy">
+      <figcaption><b>ICCC 2024 · 베트남 다낭</b><span>2024.12.17–19</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-iccc-44.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 3" loading="lazy">
+      <figcaption><b>ICCC 2024 · 베트남 다낭</b><span>2024.12.17–19</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-iccc-45.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 4" loading="lazy">
+      <figcaption><b>ICCC 2024 · 베트남 다낭</b><span>2024.12.17–19</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-iccc-46.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 5" loading="lazy">
+      <figcaption><b>ICCC 2024 · 베트남 다낭</b><span>2024.12.17–19</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kdbc-47.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 1" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 제주</b><span>2024.11.01–02</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kdbc-48.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 2" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 제주</b><span>2024.11.01–02</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kdbc-49.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 3" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 제주</b><span>2024.11.01–02</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kdbc-50.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 4" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 제주</b><span>2024.11.01–02</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-forum-51.jpg" alt="서울 빅데이터포럼 행사 사진 1" loading="lazy">
+      <figcaption><b>서울 빅데이터포럼</b><span>2024.10</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-entrue-52.jpg" alt="Entrue DX Journal 우수상 행사 사진 1" loading="lazy">
+      <figcaption><b>Entrue DX Journal 우수상</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-entrue-53.jpg" alt="Entrue DX Journal 우수상 행사 사진 2" loading="lazy">
+      <figcaption><b>Entrue DX Journal 우수상</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-entrue-54.jpg" alt="Entrue DX Journal 우수상 행사 사진 3" loading="lazy">
+      <figcaption><b>Entrue DX Journal 우수상</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-entrue-55.jpg" alt="Entrue DX Journal 우수상 행사 사진 4" loading="lazy">
+      <figcaption><b>Entrue DX Journal 우수상</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-56.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-57.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 2" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-58.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 3" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-59.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 4" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-60.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 5" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-61.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 6" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-62.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 7" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kcc-63.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 8" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2024.06.26–28</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-award-65.jpg" alt="한국콘텐츠학회 우수논문발표상 행사 사진 1" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 우수논문발표상</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kocon-66.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 1" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 동서대학교</b><span>2024.05.24</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kocon-67.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 2" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 동서대학교</b><span>2024.05.24</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kocon-68.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 3" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 동서대학교</b><span>2024.05.24</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kocon-69.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 4" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 동서대학교</b><span>2024.05.24</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kocon-70.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 5" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 동서대학교</b><span>2024.05.24</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-kocon-71.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 6" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 동서대학교</b><span>2024.05.24</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-graduation-72.jpg" alt="2024년 졸업식 행사 사진 1" loading="lazy">
+      <figcaption><b>2024년 졸업식</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-graduation-73.jpg" alt="2024년 졸업식 행사 사진 2" loading="lazy">
+      <figcaption><b>2024년 졸업식</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2024-graduation-74.jpg" alt="2024년 졸업식 행사 사진 3" loading="lazy">
+      <figcaption><b>2024년 졸업식</b><span>2024</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kdbc-75.png" alt="한국데이터베이스학술대회 · 부산 행사 사진 1" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 부산</b><span>2023.11.03–04</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kdbc-76.png" alt="한국데이터베이스학술대회 · 부산 행사 사진 2" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 부산</b><span>2023.11.03–04</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-engineering-77.png" alt="공학교육학회 · 제주 행사 사진 1" loading="lazy">
+      <figcaption><b>공학교육학회 · 제주</b><span>2023.09.21–22</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-engineering-78.png" alt="공학교육학회 · 제주 행사 사진 2" loading="lazy">
+      <figcaption><b>공학교육학회 · 제주</b><span>2023.09.21–22</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kcc-79.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2023.06.17–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kcc-80.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 2" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2023.06.17–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kcc-81.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 3" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2023.06.17–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kcc-82.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 4" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2023.06.17–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kcc-83.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 5" loading="lazy">
+      <figcaption><b>한국정보과학회 KCC · 제주</b><span>2023.06.17–20</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kocon-84.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 1" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 군산대학교</b><span>2023.05.11–12</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kocon-85.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 2" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 군산대학교</b><span>2023.05.11–12</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kocon-86.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 3" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 군산대학교</b><span>2023.05.11–12</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kocon-87.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 4" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 군산대학교</b><span>2023.05.11–12</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kocon-88.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 5" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 군산대학교</b><span>2023.05.11–12</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2023-kocon-89.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 6" loading="lazy">
+      <figcaption><b>한국콘텐츠학회 · 군산대학교</b><span>2023.05.11–12</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2022-graduation-90.jpg" alt="2022년 졸업식 행사 사진 1" loading="lazy">
+      <figcaption><b>2022년 졸업식</b><span>2022</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2022-graduation-91.jpg" alt="2022년 졸업식 행사 사진 2" loading="lazy">
+      <figcaption><b>2022년 졸업식</b><span>2022</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2022-iccc-92.jpg" alt="ICCC 2022 · 제주 행사 사진 1" loading="lazy">
+      <figcaption><b>ICCC 2022 · 제주</b><span>2022.12.21–23</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2022-iccc-93.jpg" alt="ICCC 2022 · 제주 행사 사진 2" loading="lazy">
+      <figcaption><b>ICCC 2022 · 제주</b><span>2022.12.21–23</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2022-kdbc-94.png" alt="한국데이터베이스학술대회 · 대전 행사 사진 1" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 대전</b><span>2022.11.04–05</span></figcaption>
+    </figure><figure aria-hidden="true">
+      <img data-src="assets/photos/2022-kdbc-95.png" alt="한국데이터베이스학술대회 · 대전 행사 사진 2" loading="lazy">
+      <figcaption><b>한국데이터베이스학술대회 · 대전</b><span>2022.11.04–05</span></figcaption>
     </figure></div>
-    <div class="photo-label"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> Lab Life</div>
-    <div class="gallery-actions"><span class="counter"><b id="slide-index">01</b> / 04</span>
-    <button aria-label="이전 사진" data-step="-1"><svg aria-hidden="true" class="i i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button aria-label="다음 사진" data-step="1"><svg aria-hidden="true" class="i i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+    <div class="gallery-actions"><span class="counter"><b id="slide-index">01</b> / 94</span>
+    <button aria-label="이전 사진" data-step="-1"><svg aria-hidden="true" class="i i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button aria-label="다음 사진" data-step="1"><svg aria-hidden="true" class="i i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
   </section></div></main>
   <footer><div class="wrap">
     <div class="foot-top"><div><a class="brand" href="index.html" aria-label="IBDP Lab 홈"><img src="assets/ibdp-logo.jpg" width="1181" height="391" alt="IBDP Lab"></a><p>국립창원대학교 컴퓨터공학과<br>지능형 빅데이터 처리 연구실</p></div>
     <address>경남 창원시 의창구 창원대학로 20<br>제5공학관 509호 (55-509)<br><a href="mailto:dojinchoi@changwon.ac.kr">dojinchoi@changwon.ac.kr</a> &nbsp; · &nbsp; <a href="tel:055-213-3817">055-213-3817</a></address>
     <div class="quick"><a class="" href="https://www.google.com/calendar/embed?src=3720901a5aaec1d49cdbafcf880668ac07a81a377b3b881699479e3d4b3436a9%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener noreferrer">연구실 일정 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://sites.google.com/view/ibdp-lab/" target="_blank" rel="noopener noreferrer">이전 홈페이지 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="submit.html">성과 등록 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
-    <div class="foot-bottom">© IBDP Lab · 국립창원대학교</div>
   </div></footer>
 </body></html>

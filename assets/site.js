@@ -16,28 +16,123 @@
     if (!ev.target.closest('.site-header')) toggleMenu(false);
   });
 
-  const gallery = document.querySelector('.gallery');
-  if (gallery) {
-    const photos = gallery.querySelectorAll('figure');
+  function bindPhotos(root,step) {
+    root.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>step(Number(btn.dataset.step))));
+    root.addEventListener('keydown',ev=>{
+      if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){
+        ev.preventDefault();
+        step(ev.key==='ArrowLeft'?-1:1);
+      }
+    });
+    let start;
+    root.addEventListener('touchstart',ev=>{start=ev.changedTouches[0];},{passive:true});
+    root.addEventListener('touchend',ev=>{
+      if(!start)return;
+      const t=ev.changedTouches[0],dx=t.clientX-start.clientX;
+      if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(t.clientY-start.clientY))step(dx>0?-1:1);
+      start=null;
+    });
+  }
+  const gallery=document.querySelector('.gallery');
+  if(gallery && gallery.querySelector('[data-step]')){
+    const photos=gallery.querySelectorAll('figure');
     let active=0;
-    function showPhoto(step) {
-      if (photos.length < 2) return;
-      photos[active].hidden = true;
-      active = (active+step+photos.length)%photos.length;
-      photos[active].hidden = false;
-      gallery.querySelector('#slide-index').textContent = String(active+1).padStart(2,'0');
+    bindPhotos(gallery,step=>{
+      photos[active].setAttribute('aria-hidden','true');
+      active=(active+step+photos.length)%photos.length;
+      const current=photos[active].querySelector('img');
+      if(!current.hasAttribute('src'))current.src=current.dataset.src;
+      photos[active].setAttribute('aria-hidden','false');
+      gallery.querySelector('#slide-index').textContent=String(active+1).padStart(2,'0');
+    });
+  }
+  const wall=document.querySelector('.photo-wall');
+  if(wall){
+    const grid=wall.querySelector('.photo-grid'),toggle=wall.querySelector('.slideshow');
+    const dialog=wall.querySelector('dialog'),large=dialog.querySelector('img');
+    const cells=[...grid.querySelectorAll('button')];
+    const images=[...grid.querySelectorAll('img'),...wall.querySelector('template').content.querySelectorAll('img')];
+    const order=[0,2,3,1].filter(i=>i<cells.length);
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const dates=images.map(img=>img.dataset.date);
+    let deck=photoOrder(dates);
+    let active=0,cycle=0,playing=!motion.matches,timer,hover=false;
+    function createImage(index){
+      // Template nodes must belong to this document to preload before insertion.
+      const img=document.importNode(images[index],false);
+      img.src=img.dataset.src;
+      return img;
     }
-    gallery.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>showPhoto(Number(btn.dataset.step))));
-    gallery.addEventListener('keydown', ev=>{
-      if (ev.key === 'ArrowLeft') showPhoto(-1);
-      if (ev.key === 'ArrowRight') showPhoto(1);
-    });
-    let startX;
-    gallery.addEventListener('touchstart', ev => { startX = ev.changedTouches[0].clientX; },{passive:true});
-    gallery.addEventListener('touchend', ev => {
-      const dx = ev.changedTouches[0].clientX-startX;
-      if (Math.abs(dx)>55) showPhoto(dx>0?-1:1);
-    });
+    for(const cell of cells){
+      const index=deck.shift();
+      replaceCell(cell,index,createImage(index),false);
+    }
+    function display(index){
+      active=(index+images.length)%images.length;
+      const img=images[active];
+      large.src=img.dataset.src;large.alt=img.alt;
+      dialog.querySelector('b').textContent=img.dataset.title;
+      dialog.querySelector('time').textContent=img.dataset.date;
+    }
+    function replaceCell(cell,index,img,animate=true){
+      cell.dataset.index=index;
+      cell.setAttribute('aria-label',img.dataset.title+' 크게 보기');
+      cell.querySelector('span').textContent=img.dataset.title;
+      cell.querySelector('img').replaceWith(img);
+      const frame=()=>img.classList.toggle('portrait',img.naturalWidth<img.naturalHeight);
+      if(img.complete)frame();else img.addEventListener('load',frame,{once:true});
+      if(animate&&!motion.matches)img.animate([{opacity:.35},{opacity:1}],{duration:700});
+    }
+    let swaps=0;
+    function tick(){
+      cycle=(cycle+1)%order.length;
+      const slot=order[cycle];
+      grid.dataset.feature=slot;
+      if(images.length<=4){
+        if(cycle===0 || (cycle===2 && images.length===4)){
+          const a=cells[swaps%cells.length],b=cells[(swaps+1)%cells.length];
+          swaps++;
+          const i=Number(a.dataset.index),j=Number(b.dataset.index);
+          replaceCell(a,j,createImage(j));
+          replaceCell(b,i,createImage(i));
+        }
+        return;
+      }
+      const visible=cells.map(c=>Number(c.dataset.index));
+      if(!deck.length)deck=photoOrder(dates,visible);
+      const pos=deck.findIndex(i=>!visible.includes(i));
+      if(pos===-1){deck=photoOrder(dates,visible);return;}
+      const index=deck[pos],incoming=createImage(index);
+      incoming.onload=()=>{
+        if(!playing || dialog.open || document.hidden || hover || grid.querySelector(':focus-visible') || grid.dataset.feature!==String(slot) || deck[pos]!==index)return;
+        deck.splice(pos,1);
+        replaceCell(cells[slot],index,incoming);
+      };
+      incoming.onerror=()=>{if(deck[pos]===index)deck.splice(pos,1);};
+    }
+    function schedule(){
+      clearInterval(timer);
+      if(!toggle)return;
+      toggle.classList.toggle('playing',playing);
+      toggle.setAttribute('aria-label',playing?'사진 자동 재생 일시정지':'사진 자동 재생');
+      if(playing && !document.hidden && !dialog.open && !hover && !grid.querySelector(':focus-visible'))
+        timer=setInterval(tick,4200);
+    }
+    for(const cell of cells)cell.onclick=()=>{
+      display(Number(cell.dataset.index));dialog.showModal();schedule();
+    };
+    bindPhotos(dialog,step=>display(active+step));
+    dialog.querySelector('.close-photo').onclick=()=>dialog.close();
+    dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close();});
+    dialog.addEventListener('close',()=>{hover=grid.matches(':hover')&&matchMedia('(hover:hover)').matches;schedule();});
+    grid.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse'){hover=true;schedule();}});
+    grid.addEventListener('pointerleave',()=>{hover=false;schedule();});
+    grid.addEventListener('focusin',schedule);
+    grid.addEventListener('focusout',()=>queueMicrotask(schedule));
+    toggle?.addEventListener('click',()=>{playing=!playing;schedule();});
+    motion.addEventListener('change',()=>{if(motion.matches){playing=false;schedule();}});
+    document.addEventListener('visibilitychange',schedule);
+    schedule();
   }
 
   const rosterQuery = document.querySelector('#member-name');
@@ -80,7 +175,7 @@
       const first=people.find(p=>!p.hidden);
       document.querySelector('#no-people').hidden=!!first;
       heading.hidden=!first;
-      heading.children[1].textContent=group==='student'?'과정 · 학년':'졸업 연도';
+      heading.children[1].textContent=group==='student'?'과정 · 학년/학기':'졸업 연도';
       dir.querySelector('.directory-caption').hidden=!first;
       activate(selected && !selected.hidden?selected:first);
     }

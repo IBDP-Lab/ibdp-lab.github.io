@@ -6,12 +6,13 @@
   <title>실적 | IBDP Lab | 지능형 빅데이터 처리 연구실</title>
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="국립창원대학교 컴퓨터공학과 지능형 빅데이터 처리 연구실. 대규모 그래프를 실시간으로 처리하는 기술을 연구합니다. 논문 간 인용 관계를 학습해 관련 논문을 추천하고, 여러 관측소의 데이터를 분석해 지하수 수위를 예측합니다.">
-  <link rel="icon" href="assets/ibdp-emblem.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   
   
   <script src="assets/results.js" defer></script><script src="assets/browse-results.js" defer></script>
+
   <script src="assets/site.js" defer></script>
 </head>
 <body class="page-publications">
@@ -26,10 +27,10 @@
       <a href="works.html">학생 성과</a>
       <a href="news.html">연구실 소식</a>
     </nav>
-    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <a href="join.html" class="join-link">연구생 모집 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
   </div></header>
-  <main id="main" class="wrap interior"><div class="page-heading"><div><div class="overline">Research Output</div><h1>실적</h1><p>연도와 유형을 선택해 논문, 특허, 소프트웨어 등록과 수상 내역을 확인하세요.</p></div></div><section id="results" aria-label="실적 조회">
+  <main id="main" class="wrap interior"><div class="page-heading"><div><div class="overline">Research Output</div><h1>실적</h1></div></div><section id="results" aria-label="실적 조회">
     <div class="result-tools">
       <div class="year-pair"><label>시작 연도<select id="from"><option value="2026">2026년</option><option value="2025">2025년</option><option value="2024">2024년</option><option value="2023">2023년</option><option value="2022">2022년</option><option value="2021">2021년</option><option value="2020">2020년</option><option value="2019">2019년</option><option value="2018">2018년</option><option value="2017">2017년</option><option value="2016">2016년</option></select></label>
         <span>–</span><label>끝 연도<select id="to"><option value="2026">2026년</option><option value="2025">2025년</option><option value="2024">2024년</option><option value="2023">2023년</option><option value="2022">2022년</option><option value="2021">2021년</option><option value="2020">2020년</option><option value="2019">2019년</option><option value="2018">2018년</option><option value="2017">2017년</option><option value="2016">2016년</option></select></label></div>
@@ -39,12 +40,12 @@
     <div class="filters result-filters" aria-label="실적 유형">
       <button data-category="" aria-pressed="true">전체 <span></span></button><button data-category="international" aria-pressed="false">국제 학술지 <span></span></button><button data-category="domestic" aria-pressed="false">국내 학술지 <span></span></button><button data-category="conference" aria-pressed="false">학술대회 <span></span></button><button data-category="patent" aria-pressed="false">특허 <span></span></button><button data-category="software" aria-pressed="false">소프트웨어 <span></span></button><button data-category="awards" aria-pressed="false">수상 <span></span></button>
     </div>
-    <div class="totals" role="status">
-      <div id="result-period"></div>
-      <div><span>조회 실적</span><b id="total-results">—</b>건</div>
-      <div><span>논문</span><b id="paper-count">—</b>편</div>
-    </div>
-    <details class="breakdown"><summary>연도별 집계표 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary>
+    <details class="breakdown">
+      <summary><span class="totals" role="status">
+        <span id="result-period"></span>
+        <span>실적 <b id="total-results">—</b>건</span>
+        <span>논문 <b id="paper-count">—</b>편</span>
+      </span><span class="table-toggle">연도별 집계표 <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span></summary>
       <div class="table-scroll"><table><caption>연도를 누르면 해당 연도의 실적만 표시됩니다.</caption>
       <thead><tr><th scope="col">연도</th><th scope="col">국제 학술지</th><th scope="col">국내 학술지</th><th scope="col">학술대회</th><th scope="col">특허</th><th scope="col">소프트웨어</th><th scope="col">수상</th><th scope="col">합계</th></tr></thead>
       <tbody id="year-counts"></tbody></table></div>
@@ -1227,6 +1228,5 @@
     <div class="foot-top"><div><a class="brand" href="index.html" aria-label="IBDP Lab 홈"><img src="assets/ibdp-logo.jpg" width="1181" height="391" alt="IBDP Lab"></a><p>국립창원대학교 컴퓨터공학과<br>지능형 빅데이터 처리 연구실</p></div>
     <address>경남 창원시 의창구 창원대학로 20<br>제5공학관 509호 (55-509)<br><a href="mailto:dojinchoi@changwon.ac.kr">dojinchoi@changwon.ac.kr</a> &nbsp; · &nbsp; <a href="tel:055-213-3817">055-213-3817</a></address>
     <div class="quick"><a class="" href="https://www.google.com/calendar/embed?src=3720901a5aaec1d49cdbafcf880668ac07a81a377b3b881699479e3d4b3436a9%40group.calendar.google.com&amp;ctz=Asia%2FSeoul" target="_blank" rel="noopener noreferrer">연구실 일정 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="" href="https://sites.google.com/view/ibdp-lab/" target="_blank" rel="noopener noreferrer">이전 홈페이지 <svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="submit.html">성과 등록 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
-    <div class="foot-bottom">© IBDP Lab · 국립창원대학교</div>
   </div></footer>
 </body></html>

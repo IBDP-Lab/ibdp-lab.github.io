@@ -40,6 +40,15 @@ const Works = (() => {
   };
   const out = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>';
 
+  const actions={github:'코드 보기',paper:'논문 보기',poster:'포스터 보기',project:'소개 보기',demo:'데모 보기'};
+  function sourceLink(key, url, title) {
+    let action = actions[key];
+    if (key === 'huggingface') {
+      const section = new URL(url).pathname.split('/')[1];
+      action = section === 'datasets' ? '데이터 보기' : section === 'spaces' ? '데모 보기' : '모델 보기';
+    }
+    return `<a aria-label="${action} · ${escape(title)} (${labels[key]})" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${action} ${out}</a>`;
+  }
   function card(work) {
     const { title, authors, date, summary, links } = work;
     const keys = Object.keys(links);
@@ -51,7 +60,7 @@ const Works = (() => {
       <div class="work-meta"><span class="platform">${titleIcon}${labels[type]}</span><time datetime="${date}">${date.replace('-','.')}</time></div>
       <div class="work-text"><h3>${escape(title)}</h3><div class="authors">${escape(authors).replace(/,\s*/g,' · ')}</div>
       <p>${escape(summary)}</p></div>
-      <div class="sources">${keys.map(key => `<a href="${escape(links[key])}" target="_blank" rel="noopener noreferrer">${labels[key]} ${out}</a>`).join('')}</div>
+      <div class="sources">${keys.map(key => sourceLink(key, links[key], title)).join('')}</div>
     </article>`;
   }
   return { escape, labels, validate, card, https };
