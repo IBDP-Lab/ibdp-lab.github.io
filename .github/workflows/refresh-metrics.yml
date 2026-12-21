@@ -1,0 +1,53 @@
+name: Refresh research metrics
+on:
+  schedule:
+    - cron: '23 19 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: research-counts
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Load the previous snapshot
+        run: |
+          if git ls-remote --exit-code --heads origin refs/heads/research-metrics >/dev/null; then
+            git fetch --depth=1 origin refs/heads/research-metrics:refs/remotes/origin/research-metrics
+            git show origin/research-metrics:metrics.json > metrics.json
+          else
+            test "$?" = 2
+            echo '{}' > metrics.json
+          fi
+      - name: Read public DOI and project statistics
+        env:
+          GH_READ_TOKEN: ${{ github.token }}
+        run: python3 .github/refresh_metrics.py
+      - name: Publish only the metric snapshot, without changing main
+        shell: bash
+        run: |
+          set -eu
+          parent=()
+          if git rev-parse -q --verify origin/research-metrics >/dev/null; then
+            if git show origin/research-metrics:metrics.json | cmp -s - metrics.json; then
+              echo "No count changes."
+              exit 0
+            fi
+            parent=(-p origin/research-metrics)
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          blob=$(git hash-object -w metrics.json)
+          tree=$(printf '100644 blob %s\tmetrics.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh public counts')
+          git push origin "$commit:refs/heads/research-metrics"

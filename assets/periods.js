@@ -13,19 +13,39 @@ const LabDates=(()=>{
   function project(from,to,day=today()){
     return stage(month(from),month(to,true),day.slice(0,7));
   }
+  // Academic years turn over in March. September starts the second semester.
+  function term(stamp){
+    const [year,month]=stamp.split('-').map(Number);
+    return 2*year+(month>=9?1:month>=3?0:-1);
+  }
+  function grade(value,base,at=today()){
+    const match=/^(\d+)(학년|학기)$/.exec(value);
+    if(!match||!base)return value;
+    const now=term(at),then=term(base);
+    const elapsed=match[2]==='학년'?Math.floor(now/2)-Math.floor(then/2):now-then;
+    return (Number(match[1])+Math.max(0,elapsed))+match[2];
+  }
   const labels={future:'접수 예정',active:'접수 중',past:'접수 마감'};
-  return {today,month,stage,project,labels};
+  return {today,term,grade,month,stage,project,labels};
 })();
 if(typeof module!=='undefined')module.exports=LabDates;
 if(typeof document!=='undefined')(()=>{
   const sections=[...document.querySelectorAll('[data-project-group]')];
   const rows=[...document.querySelectorAll('[data-project-start]')];
   const notice=document.querySelector('[data-apply-from]');
+  const grades=document.querySelectorAll('[data-grade-base]');
   let last;
   function update(){
     const day=LabDates.today();
     if(last===day)return;
     last=day;
+    for(const node of grades){
+      const {gradeBase,gradeValue,course}=node.dataset;
+      const label=course+' · '+LabDates.grade(gradeValue,gradeBase,day);
+      node.textContent=label;
+      const button=node.closest('.member-line')?.querySelector('.member-pick');
+      if(button)button.setAttribute('aria-label',button.getAttribute('aria-label').replace(/ · [^·]+ · \d+학[년기] · 실적/,' · '+label+' · 실적'));
+    }
     if(notice){
       const state=LabDates.stage(notice.dataset.applyFrom,notice.dataset.applyTo,day);
       notice.dataset.status=state;
@@ -46,5 +66,5 @@ if(typeof document!=='undefined')(()=>{
   }
   update();
   document.addEventListener('visibilitychange',update);
-  if(notice||sections.length)setInterval(update,60000);
+  if(notice||sections.length||grades.length)setInterval(update,60000);
 })();

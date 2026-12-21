@@ -285,3 +285,24 @@
   openStory();
   window.addEventListener('hashchange',openStory);
 })();
+
+// Only the public site can load a configured analytics provider.
+if(location.origin==='https://ibdp-lab.github.io' && navigator.doNotTrack!=='1' && !navigator.globalPrivacyControl){
+  fetch('/assets/visits.json',{credentials:'omit',cache:'no-cache'}).then(r=>r.ok?r.json():{}).then(({id})=>{
+    if(!id)return;
+    const script=document.createElement('script');
+    script.async=true;
+    script.referrerPolicy='origin';
+    if(/^[a-f0-9]{32}$/i.test(id)){
+      script.src='https://static.cloudflareinsights.com/beacon.min.js';
+      script.dataset.cfBeacon=JSON.stringify({token:id,spa:false});
+    }else if(/^G-[A-Z0-9]{6,20}$/.test(id)){
+      script.src='https://www.googletagmanager.com/gtag/js?id='+id;
+      window.dataLayer=window.dataLayer||[];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js',new Date());
+      gtag('config',id,{page_location:location.origin+location.pathname,allow_google_signals:false,allow_ad_personalization_signals:false});
+    }else return;
+    document.head.append(script);
+  }).catch(()=>{});
+}

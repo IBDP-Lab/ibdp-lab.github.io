@@ -49,6 +49,26 @@ const Works = (() => {
     }
     return `<a aria-label="${action} · ${escape(title)} (${labels[key]})" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${action} ${out}</a>`;
   }
+  function metrics(links){
+    const keys=new Set();
+    for(const link of Object.values(links||{})){
+      if(!https(link))continue;
+      const url=new URL(link);
+      const parts=url.pathname.split('/').filter(Boolean);
+      const host=url.hostname;
+      if(['doi.org','dx.doi.org'].includes(host)){
+        let doi;
+        try{doi=decodeURIComponent(url.pathname.slice(1)).toLowerCase();}catch{continue;}
+        if(/^10\.\d{4,9}\/\S{1,240}$/.test(doi))keys.add('doi:'+doi);
+      }else if(host==='github.com'&&parts.length>=2&& !['orgs','topics','users','search'].includes(parts[0])){
+        keys.add('github:'+parts[0]+'/'+parts[1].replace(/\.git$/i,''));
+      }else if(host==='huggingface.co'&&parts.length>=2){
+        if(parts[0]==='datasets'&&parts.length>=3)keys.add('dataset:'+parts[1]+'/'+parts[2]);
+        else if(!['spaces','datasets','collections','papers','docs','models'].includes(parts[0]))keys.add('model:'+parts[0]+'/'+parts[1]);
+      }
+    }
+    return [...keys].map(key=>`<span class="impact" data-metric="${escape(key)}" hidden></span>`).join('');
+  }
   function card(work) {
     const { title, authors, date, summary, links } = work;
     const keys = Object.keys(links);
@@ -59,10 +79,10 @@ const Works = (() => {
     return `<article class="work work-${type}" data-item data-type="${tags.join(' ')}" data-year="${date.slice(0,4)}">
       <div class="work-meta"><span class="platform">${titleIcon}${labels[type]}</span><time datetime="${date}">${date.replace('-','.')}</time></div>
       <div class="work-text"><h3>${escape(title)}</h3><div class="authors">${escape(authors).replace(/,\s*/g,' · ')}</div>
-      <p>${escape(summary)}</p></div>
+      <p>${escape(summary)}</p>${metrics(links)}</div>
       <div class="sources">${keys.map(key => sourceLink(key, links[key], title)).join('')}</div>
     </article>`;
   }
-  return { escape, labels, validate, card, https };
+  return { escape, labels, validate, card, https, metrics };
 })();
 if (typeof module !== 'undefined') module.exports = Works;
