@@ -23,6 +23,19 @@ const Results = (() => {
     }
     return {results,types:count(selected),totals:count(results),byYear};
   }
-  return {types,count,filter,normalize};
+  function citations(papers){
+    const coverage=papers.length;
+    const byYear=new Map();
+    let total=0,cited=0;
+    for(const {year,count} of papers){
+      total+=count;
+      if(count>0)cited++;
+      byYear.set(year,(byYear.get(year)||0)+count);
+    }
+    const years=Array.from(byYear,([year,total])=>({year,total})).sort((a,b)=>b.year-a.year);
+    const top=papers.filter(p=>p.count>0).sort((a,b)=>b.count-a.count||b.year-a.year).slice(0,5);
+    return {total,coverage,cited,average:coverage?total/coverage:null,years,top};
+  }
+  return {types,count,filter,normalize,citations};
 })();
 if (typeof module!=='undefined') module.exports=Results;

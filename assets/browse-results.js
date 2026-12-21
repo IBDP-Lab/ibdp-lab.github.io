@@ -30,6 +30,61 @@
   // Previously shared links and research topic links should still find older records.
   period.value=valid('year')?year:valid('from')||valid('to')?'custom':
     params.get('year')==='all'||query.value||student.value||type?'all':current;
+  // Restrict the denominator to distinct DOIs with actual counts, including zero.
+  function citationStats(results,allYears){
+    const panel=get('citation-stats');
+    const papers=results.filter(r=>['international','domestic','conference'].includes(r.type));
+    panel.hidden=!papers.length;
+    if(panel.hidden)return;
+    const byDoi=new Map();
+    for(const row of papers){
+      const badge=row.el.querySelector('[data-metric^="doi:"][data-count-value]');
+      if(!badge)continue;
+      const count=Number(badge.dataset.countValue);
+      if(Number.isSafeInteger(count)&&count>=0)
+        byDoi.set(badge.dataset.metric,{...row,count,asof:badge.dataset.asof});
+    }
+    const stats=Results.citations([...byDoi.values()]);
+    const num=n=>n.toLocaleString('ko-KR');
+    const n=stats.coverage;
+    get('cite-total').textContent=n?num(stats.total)+'회':'–';
+    get('cite-avg').textContent=n?stats.average.toFixed(1)+'회':'–';
+    get('cite-positive').textContent=n?num(stats.cited)+'편':'–';
+    get('cite-coverage').textContent=num(n)+' / '+num(papers.length)+'편';
+    const days=[...new Set([...byDoi.values()].map(v=>v.asof))].sort();
+    get('cite-source').textContent='Crossref'+(n?' · '+(days.length===1?days[0]+' 기준':days[0]+' ~ '+days.at(-1)+' 조회'):'');
+    get('cite-note').textContent=n?'선택한 논문 중 인용 수가 확인된 DOI만 집계합니다.':'선택한 논문에서 확인할 수 있는 인용 수가 없습니다.';
+    const toggle=get('cite-years');
+    toggle.hidden=allYears;
+    if(!allYears)toggle.textContent='전체 연도 인용 보기';
+    const details=get('cite-breakdown');
+    details.hidden=!n;
+    const chart=get('cite-bars'),top=get('cite-top');
+    chart.replaceChildren();top.replaceChildren();
+    const max=Math.max(1,...stats.years.map(x=>x.total));
+    for(const year of stats.years){
+      const row=document.createElement('div'),bar=document.createElement('span'),value=document.createElement('b');
+      bar.style.setProperty('--length',100*year.total/max+'%');
+      value.textContent=num(year.total)+'회';
+      row.append(year.year+'년',bar,value);
+      chart.append(row);
+    }
+    for(const paper of stats.top){
+      const li=document.createElement('li'),button=document.createElement('button'),count=document.createElement('b');
+      button.type='button';
+      button.textContent=paper.el.querySelector('h3').textContent;
+      button.onclick=()=>{
+        paper.el.tabIndex=-1;
+        paper.el.focus({preventScroll:true});
+        paper.el.scrollIntoView({block:'center'});
+      };
+      count.textContent=num(paper.count)+'회';
+      li.append(button,count);top.append(li);
+    }
+    if(!stats.top.length)top.textContent='집계 대상 논문의 인용 횟수가 모두 0회입니다.';
+  }
+  get('cite-years').onclick=()=>{period.value='all';render();get('cite-breakdown').open=true;};
+  document.addEventListener('research-counts',()=>citationStats(items.filter(row=>!row.el.hidden),period.value==='all'));
   function render(){
     const custom=period.value==='custom',all=period.value==='all';
     root.querySelector('.year-pair').hidden=!custom;
@@ -37,6 +92,7 @@
     const end=custom?+to.value:all?years[0]:+period.value;
     const state={from:start,to:end,type,q:query.value,student:student.value};
     const {results,types,totals}=Results.filter(items,state);
+    citationStats(results,all);
     const visible=new Set(results);
     for(const i of items)i.el.hidden=!visible.has(i);
     for(const btn of filters){

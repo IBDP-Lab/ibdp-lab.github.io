@@ -50,6 +50,23 @@
       <button data-category="" aria-pressed="true">전체 <span></span></button><button data-category="international" aria-pressed="false">국제 학술지 <span></span></button><button data-category="domestic" aria-pressed="false">국내 학술지 <span></span></button><button data-category="conference" aria-pressed="false">학술대회 <span></span></button><button data-category="patent" aria-pressed="false">특허 <span></span></button><button data-category="software" aria-pressed="false">소프트웨어 <span></span></button><button data-category="awards" aria-pressed="false">수상 <span></span></button>
     </div>
     <div class="result-summary"><span role="status" id="result-period"></span><button id="all-results" type="button">전체 연도 보기</button></div>
+    <section id="citation-stats" aria-label="논문 인용 통계" hidden>
+      <div class="cite-head"><h2>인용 통계</h2><span id="cite-source"></span></div>
+      <div class="cite-grid" aria-live="polite">
+        <div><span>누적 인용</span><strong id="cite-total"></strong></div>
+        <div><span>편당 평균</span><strong id="cite-avg"></strong></div>
+        <div><span>인용된 논문</span><strong id="cite-positive"></strong></div>
+        <div><span>집계 대상 / 선택 논문</span><strong id="cite-coverage"></strong></div>
+      </div>
+      <div class="cite-note"><span id="cite-note"></span><button id="cite-years" type="button">전체 연도로 보기</button></div>
+      <details id="cite-breakdown">
+        <summary>발표 연도별 인용과 최다 인용 논문</summary>
+        <div class="cite-details">
+          <section><h3>발표 연도별 누적 인용</h3><div id="cite-bars"></div></section>
+          <section><h3>가장 많이 인용된 논문</h3><ol id="cite-top"></ol></section>
+        </div>
+      </details>
+    </section>
     <section class="result-group" data-section="international">
       <h2>국제 학술지 <span>31건</span></h2>
       <div class="papers"><article data-result data-year="2027" data-type="international" data-names="최도진" data-students="[]">
