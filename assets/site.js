@@ -187,6 +187,42 @@
       selected?.focus({preventScroll:true});
     });
     showMembers();
+    if(requested&&selected?.dataset.name===requested&&mobile.matches)panel.scrollIntoView({block:'start'});
+  }
+  const demos=document.getElementById('demo-day');
+  if(demos){
+    const tabs=[...document.querySelectorAll('.work-tabs a')];
+    const years=document.getElementById('demo-year');
+    const events=[...demos.querySelectorAll('.demo-event')];
+    function chooseYear(){
+      for(const event of events)event.hidden=!!years.value&&event.dataset.edition!==years.value;
+      const first=events.find(event=>!event.hidden);
+      if(first && !events.some(event=>!event.hidden&&event.open))first.open=true;
+    }
+    function showTab(){
+      const event=events.find(el=>'#'+el.id===location.hash);
+      const demo=!!event||location.hash==='#demo-day';
+      demos.hidden=!demo;
+      document.getElementById('projects').hidden=demo;
+      tabs.forEach((tab,i)=>tab.setAttribute('aria-current',String(i===Number(demo))));
+      if(event){
+        years.value='';chooseYear();
+        events.forEach(el=>el.open=el===event);
+        requestAnimationFrame(()=>event.scrollIntoView({block:'start'}));
+      }
+    }
+    for(const tab of tabs)tab.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||location.protocol==='file:')return;
+      e.preventDefault();
+      history.pushState(null,'',tab.hash);
+      showTab();
+    };
+    years.onchange=()=>{
+      chooseYear();
+      if(location.protocol!=='file:')history.replaceState(null,'','#demo-day');
+    };
+    window.addEventListener('hashchange',showTab);
+    showTab();
   }
   const section = document.querySelector('.searchable');
   if (!section) return;

@@ -39,12 +39,23 @@ if(typeof document!=='undefined')(() => {
     date.dateTime=post.date;date.textContent=post.date.replaceAll('-','.');
     row.replaceChildren(row.querySelector('.blog-owner'),badge,link,date);
   }
+  const toggle=document.getElementById('blog-toggle');
+  if(toggle)toggle.onclick=()=>{
+    toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+    applyWindow();
+  };
   function applyWindow(){
     if(!home)return;
     const items=[...home.children],date=el=>el.querySelector('time')?.dateTime||'';
-    for(const row of items)row.hidden=!recentPost(date(row));
-    home.closest('.blog-strip').hidden=items.every(row=>row.hidden);
     const sorted=[...items].sort((a,b)=>date(b).localeCompare(date(a)));
+    const expanded=!toggle||toggle.getAttribute('aria-expanded')==='true';
+    let count=0;
+    for(const row of sorted)row.hidden=!recentPost(date(row))||(++count>4&&!expanded);
+    home.closest('.blog-strip').hidden=!count;
+    if(toggle){
+      toggle.hidden=count<=4;
+      toggle.textContent=expanded?'접기':'나머지 '+(count-4)+'개 글 보기';
+    }
     if(items.some((item,i)=>item!==sorted[i]))home.append(...sorted);
   }
   let last=0;
