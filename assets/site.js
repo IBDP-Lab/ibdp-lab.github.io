@@ -41,6 +41,14 @@
     const view=album.querySelector('.event-view'),grid=view.querySelector('.event-photos');
     const lightbox=album.querySelector('.lightbox'),image=lightbox.querySelector('img');
     let year='',limit=batch,images=[],active=0;
+    const atlas=window.PhotoAtlas?.mount(album,(card,index)=>{
+      const frames=document.importNode(card.querySelector('template').content,true);
+      images=[...frames.querySelectorAll('img')];
+      view.querySelector('h3').textContent=card.querySelector('.album-title').textContent;
+      for(const b of lightbox.querySelectorAll('[data-step]'))b.hidden=images.length<2;
+      display(index);
+      lightbox.showModal();
+    });
     function filter(){
       let count=0,photos=0;
       for(const card of cards){
@@ -52,6 +60,7 @@
         card.hidden=!match||count>limit;
       }
       more.hidden=count<=limit;
+      atlas?.filter(year);
       for(const btn of filters)btn.setAttribute('aria-pressed',btn.dataset.albumFilter===year);
       album.querySelector('.album-count').textContent=`행사 ${count}개 · 사진 ${photos}장`;
     }
@@ -79,7 +88,7 @@
         grid.replaceChildren(document.importNode(card.querySelector('template').content,true));
         images=[...grid.querySelectorAll('img')];
         view.querySelector('h3').textContent=card.querySelector('.album-title').textContent;
-        view.querySelector('.event-heading span').textContent=card.querySelector('.album-date').textContent+' · 사진 '+images.length+'장';
+        view.querySelector('.event-heading span').textContent=card.querySelector('.album-date').textContent+(card.querySelector('.album-place')?.textContent||'')+' · 사진 '+images.length+'장';
         for(const btn of lightbox.querySelectorAll('[data-step]'))btn.hidden=images.length<2;
         view.showModal();
         view.scrollTop=0;

@@ -14,6 +14,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/atlas.css">
+  <script src="assets/atlas-base.js" defer></script><script src="assets/atlas.js" defer></script>
   
   
   
@@ -55,8 +57,28 @@
       <div class="album-years" role="group" aria-label="사진첩 연도">
         <button type="button" data-album-filter="" aria-pressed="true">전체</button><button type="button" data-album-filter="2026" aria-pressed="false">2026</button><button type="button" data-album-filter="2025" aria-pressed="false">2025</button><button type="button" data-album-filter="2024" aria-pressed="false">2024</button><button type="button" data-album-filter="2023" aria-pressed="false">2023</button><button type="button" data-album-filter="2022" aria-pressed="false">2022</button>
       </div>
-      <span role="status" class="album-count">행사 28개 · 사진 96장</span>
+      <div class="album-tools"><span role="status" class="album-count">행사 28개 · 사진 96장</span>
+        <button type="button" id="map-toggle" aria-controls="atlas" aria-pressed="true" hidden><svg aria-hidden="true" class="i i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg> <span>지도 접기</span></button>
+      </div>
     </div>
+    <div id="atlas" hidden>
+    <section class="map" aria-label="행사 지역 지도">
+    <canvas id="earth"></canvas>
+    <div id="pins"></div>
+    <select id="placeList" aria-label="지도에서 지역 선택"></select>
+    <div class="ranges" role="group" aria-label="지도 범위"><button data-range="world">세계</button><button data-range="asia" aria-pressed="true">아시아</button><button data-range="kr">국내</button></div>
+    <div class="zoom"><button id="plus" aria-label="확대">+</button><button id="minus" aria-label="축소">−</button><button id="atlas-reset" aria-label="지도 위치 초기화" title="지도 위치 초기화"><svg viewBox="0 0 24 24"><path d="M2 12h3m14 0h3M12 2v3m0 14v3"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg></button></div>
+    <a class="credit" target="_blank" rel="noopener" href="https://www.naturalearthdata.com/">Natural Earth</a>
+    </section>
+    <section id="detail" aria-label="선택한 행사">
+    <div class="atlas-hero"><button id="big" aria-label="사진 크게 보기"><img id="heroImg" alt=""><span class="expand"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></span></button><div id="photoCount"></div>
+    <button class="prev" aria-label="이전 사진">‹</button><button class="next" aria-label="다음 사진">›</button></div>
+    <div class="copy">
+    <div class="where"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><b aria-live="polite" id="locationName"></b><time></time></div>
+    <div class="heading"><h3 id="eventTitle"></h3><select id="otherEvents" aria-label="이 지역의 행사 선택"></select></div>
+    <div id="thumbs"></div>
+    <button type="button" id="showAlbum">행사 사진 전체 보기 <svg aria-hidden="true" class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+    </div></section></div>
     <div class="album-cards"><article class="album-event" data-album-year="2026">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/photo-9bb21ea0-e234-4467-a804-e07a4256bc9a.webp" alt="">
@@ -64,123 +86,123 @@
         <span class="album-title">2026 WISET 결과발표대회</span><span class="album-date">2026.10.30</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 2026 WISET 결과발표대회 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/photo-9bb21ea0-e234-4467-a804-e07a4256bc9a.webp" alt="2026 WISET 결과발표대회 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 2026 WISET 결과발표대회 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/photo-134d8437-6d4a-4896-83c3-5a7012994b85.webp" alt="2026 WISET 결과발표대회 행사 사진 2"></button></template>
-    </article><article class="album-event" data-album-year="2026">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;창원&quot;,&quot;lat&quot;:35.24,&quot;lng&quot;:128.69}" data-album-year="2026">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/graduation-26.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 2장</span></span>
-        <span class="album-title">2026년 8월 학위수여식</span><span class="album-date">2026.08.21</span>
+        <span class="album-title">2026년 8월 학위수여식</span><span class="album-date">2026.08.21</span><span class="album-place"> · 창원</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 학위수여식을 마친 졸업생과 연구실 구성원 단체 사진"><img decoding="async" loading="lazy" src="assets/photos/graduation-26.jpg" alt="학위수여식을 마친 졸업생과 연구실 구성원 단체 사진"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 2026년 8월 학위수여식 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2026-graduation-01.jpg" alt="2026년 8월 학위수여식 행사 사진 2"></button></template>
-    </article><article class="album-event" data-album-year="2026">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2026">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2026-kcc-02.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 5장</span></span>
-        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2026.06.24–26</span>
+        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2026.06.24–26</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2026-kcc-02.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2026-kcc-03.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2026-kcc-04.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2026-kcc-05.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2026-kcc-06.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 5"></button></template>
-    </article><article class="album-event" data-album-year="2026">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;무안&quot;,&quot;lat&quot;:34.91,&quot;lng&quot;:126.44}" data-album-year="2026">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2026-kocon-07.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 4장</span></span>
-        <span class="album-title">한국콘텐츠학회 종합학술대회</span><span class="album-date">2026.05.22–23</span>
+        <span class="album-title">한국콘텐츠학회 종합학술대회</span><span class="album-date">2026.05.22–23</span><span class="album-place"> · 무안</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국콘텐츠학회 종합학술대회 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2026-kocon-07.jpg" alt="한국콘텐츠학회 종합학술대회 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국콘텐츠학회 종합학술대회 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2026-kocon-08.jpg" alt="한국콘텐츠학회 종합학술대회 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국콘텐츠학회 종합학술대회 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2026-kocon-09.jpg" alt="한국콘텐츠학회 종합학술대회 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 목포대학교에서 감염병 이벤트 지식그래프 연구를 발표하는 모습"><img decoding="async" loading="lazy" src="assets/photos/kocon-26.jpg" alt="목포대학교에서 감염병 이벤트 지식그래프 연구를 발표하는 모습"></button></template>
-    </article><article class="album-event" data-album-year="2026">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;서울&quot;,&quot;lat&quot;:37.57,&quot;lng&quot;:126.98}" data-album-year="2026">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2026-aimers-12.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 3장</span></span>
-        <span class="album-title">LG Aimers 오프라인 해커톤 · 서울</span><span class="album-date">2026.04.04–05</span>
+        <span class="album-title">LG Aimers 오프라인 해커톤 · 서울</span><span class="album-date">2026.04.04–05</span><span class="album-place"> · 서울</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · LG Aimers 오프라인 해커톤 · 서울 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2026-aimers-12.jpg" alt="LG Aimers 오프라인 해커톤 · 서울 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · LG Aimers 오프라인 해커톤 · 서울 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2026-aimers-11.jpg" alt="LG Aimers 오프라인 해커톤 · 서울 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · LG Aimers 오프라인 해커톤 · 서울 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2026-aimers-14.jpg" alt="LG Aimers 오프라인 해커톤 · 서울 행사 사진 3"></button></template>
-    </article><article class="album-event" data-album-year="2026">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;창원&quot;,&quot;lat&quot;:35.24,&quot;lng&quot;:128.69}" data-album-year="2026">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2026-graduation-15.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 1장</span></span>
-        <span class="album-title">2026년 2월 학위수여식</span><span class="album-date">2026.02.13</span>
+        <span class="album-title">2026년 2월 학위수여식</span><span class="album-date">2026.02.13</span><span class="album-place"> · 창원</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 2026년 2월 학위수여식 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2026-graduation-15.jpg" alt="2026년 2월 학위수여식 행사 사진 1"></button></template>
-    </article><article class="album-event" data-album-year="2025">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대만&quot;,&quot;city&quot;:&quot;타이베이&quot;,&quot;lat&quot;:25.04,&quot;lng&quot;:121.56}" data-album-year="2025">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2025-iccc-19.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 6장</span></span>
-        <span class="album-title">ICCC 2025 · 대만</span><span class="album-date">2025.12.18–20</span>
+        <span class="album-title">ICCC 2025 · 대만</span><span class="album-date">2025.12.18–20</span><span class="album-place"> · 타이베이</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · ICCC 2025 · 대만 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2025-iccc-19.jpg" alt="ICCC 2025 · 대만 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 다변량 시계열 예측 연구를 소개하는 오민정 연구원"><img decoding="async" loading="lazy" src="assets/photos/iccc-25.jpg" alt="다변량 시계열 예측 연구를 소개하는 오민정 연구원"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · ICCC 2025 · 대만 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2025-iccc-17.jpg" alt="ICCC 2025 · 대만 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · ICCC 2025 · 대만 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2025-iccc-18.jpg" alt="ICCC 2025 · 대만 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · ICCC 2025 · 대만 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2025-iccc-20.jpg" alt="ICCC 2025 · 대만 행사 사진 5"></button><button type="button" aria-haspopup="dialog" aria-label="6번째 사진 확대 · ICCC 2025 · 대만 행사 사진 6"><img decoding="async" loading="lazy" src="assets/photos/2025-iccc-21.jpg" alt="ICCC 2025 · 대만 행사 사진 6"></button></template>
-    </article><article class="album-event" data-album-year="2025">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;경주&quot;,&quot;lat&quot;:35.85,&quot;lng&quot;:129.22}" data-album-year="2025">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2025-kdbc-22.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 5장</span></span>
-        <span class="album-title">한국데이터베이스학술대회 · 경주</span><span class="album-date">2025.11.07–08</span>
+        <span class="album-title">한국데이터베이스학술대회 · 경주</span><span class="album-date">2025.11.07–08</span><span class="album-place"> · 경주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국데이터베이스학술대회 · 경주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2025-kdbc-22.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국데이터베이스학술대회 · 경주 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2025-kdbc-23.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 동물병원 수술 생체 신호 분석 연구를 발표하는 모습"><img decoding="async" loading="lazy" src="assets/photos/kdbc-25.jpg" alt="동물병원 수술 생체 신호 분석 연구를 발표하는 모습"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국데이터베이스학술대회 · 경주 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2025-kdbc-25.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 한국데이터베이스학술대회 · 경주 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2025-kdbc-26.jpg" alt="한국데이터베이스학술대회 · 경주 행사 사진 5"></button></template>
-    </article><article class="album-event" data-album-year="2025">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;부산&quot;,&quot;lat&quot;:35.18,&quot;lng&quot;:129.08}" data-album-year="2025">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2025-workshop-27.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 1장</span></span>
-        <span class="album-title">연구실 워크숍 · 부산 기장</span><span class="album-date">2025.08.28–29</span>
+        <span class="album-title">연구실 워크숍 · 부산 기장</span><span class="album-date">2025.08.28–29</span><span class="album-place"> · 부산</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 연구실 워크숍 · 부산 기장 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2025-workshop-27.jpg" alt="연구실 워크숍 · 부산 기장 행사 사진 1"></button></template>
-    </article><article class="album-event" data-album-year="2025">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2025">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2025-kcc-28.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 1장</span></span>
-        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2025.07.01–04</span>
+        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2025.07.01–04</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2025-kcc-28.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1"></button></template>
-    </article><article class="album-event" data-album-year="2025">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2025">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2025-kocon-32.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 5장</span></span>
-        <span class="album-title">한국콘텐츠학회 · 제주대학교</span><span class="album-date">2025.05.16–17</span>
+        <span class="album-title">한국콘텐츠학회 · 제주대학교</span><span class="album-date">2025.05.16–17</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국콘텐츠학회 · 제주대학교 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2025-kocon-32.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국콘텐츠학회 · 제주대학교 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2025-kocon-29.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국콘텐츠학회 · 제주대학교 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2025-kocon-30.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국콘텐츠학회 · 제주대학교 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2025-kocon-31.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 한국콘텐츠학회 · 제주대학교 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2025-kocon-33.jpg" alt="한국콘텐츠학회 · 제주대학교 행사 사진 5"></button></template>
-    </article><article class="album-event" data-album-year="2025">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;중국&quot;,&quot;city&quot;:&quot;시안&quot;,&quot;lat&quot;:34.34,&quot;lng&quot;:108.94}" data-album-year="2025">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2025-xian-34.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 2장</span></span>
-        <span class="album-title">MOU 기업 연계 출장 · 중국 시안</span><span class="album-date">2025.03.11–14</span>
+        <span class="album-title">MOU 기업 연계 출장 · 중국 시안</span><span class="album-date">2025.03.11–14</span><span class="album-place"> · 시안</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · MOU 기업 연계 출장 · 중국 시안 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2025-xian-34.jpg" alt="MOU 기업 연계 출장 · 중국 시안 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · MOU 기업 연계 출장 · 중국 시안 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2025-xian-35.jpg" alt="MOU 기업 연계 출장 · 중국 시안 행사 사진 2"></button></template>
-    </article><article class="album-event" data-album-year="2025">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;창원&quot;,&quot;lat&quot;:35.24,&quot;lng&quot;:128.69}" data-album-year="2025">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2025-graduation-40.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 6장</span></span>
-        <span class="album-title">2025년 2월 학위수여식</span><span class="album-date">2025.02.14</span>
+        <span class="album-title">2025년 2월 학위수여식</span><span class="album-date">2025.02.14</span><span class="album-place"> · 창원</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 2025년 2월 학위수여식 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2025-graduation-40.jpg" alt="2025년 2월 학위수여식 행사 사진 5"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 2025년 2월 학위수여식 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2025-graduation-36.jpg" alt="2025년 2월 학위수여식 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 2025년 2월 학위수여식 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2025-graduation-37.jpg" alt="2025년 2월 학위수여식 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 2025년 2월 학위수여식 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2025-graduation-38.jpg" alt="2025년 2월 학위수여식 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 2025년 2월 학위수여식 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2025-graduation-39.jpg" alt="2025년 2월 학위수여식 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="6번째 사진 확대 · 2025년 2월 학위수여식 행사 사진 6"><img decoding="async" loading="lazy" src="assets/photos/2025-graduation-41.jpg" alt="2025년 2월 학위수여식 행사 사진 6"></button></template>
-    </article><article class="album-event" data-album-year="2024">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;베트남&quot;,&quot;city&quot;:&quot;다낭&quot;,&quot;lat&quot;:16.06,&quot;lng&quot;:108.21}" data-album-year="2024">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2024-iccc-43.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 5장</span></span>
-        <span class="album-title">ICCC 2024 · 베트남 다낭</span><span class="album-date">2024.12.17–19</span>
+        <span class="album-title">ICCC 2024 · 베트남 다낭</span><span class="album-date">2024.12.17–19</span><span class="album-place"> · 다낭</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · ICCC 2024 · 베트남 다낭 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2024-iccc-43.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · ICCC 2024 · 베트남 다낭 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2024-iccc-42.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · ICCC 2024 · 베트남 다낭 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2024-iccc-44.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · ICCC 2024 · 베트남 다낭 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2024-iccc-45.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · ICCC 2024 · 베트남 다낭 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2024-iccc-46.jpg" alt="ICCC 2024 · 베트남 다낭 행사 사진 5"></button></template>
-    </article><article class="album-event" data-album-year="2024">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2024">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2024-kdbc-47.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 4장</span></span>
-        <span class="album-title">한국데이터베이스학술대회 · 제주</span><span class="album-date">2024.11.01–02</span>
+        <span class="album-title">한국데이터베이스학술대회 · 제주</span><span class="album-date">2024.11.01–02</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국데이터베이스학술대회 · 제주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2024-kdbc-47.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국데이터베이스학술대회 · 제주 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2024-kdbc-48.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국데이터베이스학술대회 · 제주 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2024-kdbc-49.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국데이터베이스학술대회 · 제주 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2024-kdbc-50.jpg" alt="한국데이터베이스학술대회 · 제주 행사 사진 4"></button></template>
-    </article><article class="album-event" data-album-year="2024">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;서울&quot;,&quot;lat&quot;:37.57,&quot;lng&quot;:126.98}" data-album-year="2024">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2024-forum-51.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 1장</span></span>
-        <span class="album-title">서울 빅데이터포럼</span><span class="album-date">2024.10</span>
+        <span class="album-title">서울 빅데이터포럼</span><span class="album-date">2024.10</span><span class="album-place"> · 서울</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 서울 빅데이터포럼 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2024-forum-51.jpg" alt="서울 빅데이터포럼 행사 사진 1"></button></template>
-    </article><article class="album-event" data-album-year="2024">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2024">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2024-kcc-61.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 8장</span></span>
-        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2024.06.26–28</span>
+        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2024.06.26–28</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 6"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-61.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 6"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-56.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-57.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-58.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-59.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="6번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-60.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 5"></button><button type="button" aria-haspopup="dialog" aria-label="7번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 7"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-62.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 7"></button><button type="button" aria-haspopup="dialog" aria-label="8번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 8"><img decoding="async" loading="lazy" src="assets/photos/2024-kcc-63.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 8"></button></template>
-    </article><article class="album-event" data-album-year="2024">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;부산&quot;,&quot;lat&quot;:35.18,&quot;lng&quot;:129.08}" data-album-year="2024">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2024-kocon-70.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 6장</span></span>
-        <span class="album-title">한국콘텐츠학회 · 동서대학교</span><span class="album-date">2024.05.24</span>
+        <span class="album-title">한국콘텐츠학회 · 동서대학교</span><span class="album-date">2024.05.24</span><span class="album-place"> · 부산</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국콘텐츠학회 · 동서대학교 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2024-kocon-70.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 5"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국콘텐츠학회 · 동서대학교 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2024-kocon-66.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국콘텐츠학회 · 동서대학교 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2024-kocon-67.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국콘텐츠학회 · 동서대학교 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2024-kocon-68.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 한국콘텐츠학회 · 동서대학교 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2024-kocon-69.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="6번째 사진 확대 · 한국콘텐츠학회 · 동서대학교 행사 사진 6"><img decoding="async" loading="lazy" src="assets/photos/2024-kocon-71.jpg" alt="한국콘텐츠학회 · 동서대학교 행사 사진 6"></button></template>
     </article><article class="album-event" data-album-year="2024">
@@ -197,60 +219,60 @@
         <span class="album-title">한국콘텐츠학회 우수논문발표상</span><span class="album-date">2024</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국콘텐츠학회 우수논문발표상 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2024-award-65.jpg" alt="한국콘텐츠학회 우수논문발표상 행사 사진 1"></button></template>
-    </article><article class="album-event" data-album-year="2024">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;창원&quot;,&quot;lat&quot;:35.24,&quot;lng&quot;:128.69}" data-album-year="2024">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2024-graduation-73.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 3장</span></span>
-        <span class="album-title">2024년 졸업식</span><span class="album-date">2024</span>
+        <span class="album-title">2024년 졸업식</span><span class="album-date">2024</span><span class="album-place"> · 창원</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 2024년 졸업식 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2024-graduation-73.jpg" alt="2024년 졸업식 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 2024년 졸업식 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2024-graduation-72.jpg" alt="2024년 졸업식 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 2024년 졸업식 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2024-graduation-74.jpg" alt="2024년 졸업식 행사 사진 3"></button></template>
-    </article><article class="album-event" data-album-year="2023">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;부산&quot;,&quot;lat&quot;:35.18,&quot;lng&quot;:129.08}" data-album-year="2023">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2023-kdbc-76.png" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 2장</span></span>
-        <span class="album-title">한국데이터베이스학술대회 · 부산</span><span class="album-date">2023.11.03–04</span>
+        <span class="album-title">한국데이터베이스학술대회 · 부산</span><span class="album-date">2023.11.03–04</span><span class="album-place"> · 부산</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국데이터베이스학술대회 · 부산 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2023-kdbc-76.png" alt="한국데이터베이스학술대회 · 부산 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국데이터베이스학술대회 · 부산 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2023-kdbc-75.png" alt="한국데이터베이스학술대회 · 부산 행사 사진 1"></button></template>
-    </article><article class="album-event" data-album-year="2023">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2023">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2023-engineering-77.png" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 2장</span></span>
-        <span class="album-title">공학교육학회 · 제주</span><span class="album-date">2023.09.21–22</span>
+        <span class="album-title">공학교육학회 · 제주</span><span class="album-date">2023.09.21–22</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 공학교육학회 · 제주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2023-engineering-77.png" alt="공학교육학회 · 제주 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 공학교육학회 · 제주 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2023-engineering-78.png" alt="공학교육학회 · 제주 행사 사진 2"></button></template>
-    </article><article class="album-event" data-album-year="2023">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2023">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2023-kcc-80.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 5장</span></span>
-        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2023.06.17–20</span>
+        <span class="album-title">한국정보과학회 KCC · 제주</span><span class="album-date">2023.06.17–20</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2023-kcc-80.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2023-kcc-79.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2023-kcc-81.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2023-kcc-82.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 한국정보과학회 KCC · 제주 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2023-kcc-83.jpg" alt="한국정보과학회 KCC · 제주 행사 사진 5"></button></template>
-    </article><article class="album-event" data-album-year="2023">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;군산&quot;,&quot;lat&quot;:35.97,&quot;lng&quot;:126.71}" data-album-year="2023">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2023-kocon-86.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 6장</span></span>
-        <span class="album-title">한국콘텐츠학회 · 군산대학교</span><span class="album-date">2023.05.11–12</span>
+        <span class="album-title">한국콘텐츠학회 · 군산대학교</span><span class="album-date">2023.05.11–12</span><span class="album-place"> · 군산</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국콘텐츠학회 · 군산대학교 행사 사진 3"><img decoding="async" loading="lazy" src="assets/photos/2023-kocon-86.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 3"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국콘텐츠학회 · 군산대학교 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2023-kocon-84.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="3번째 사진 확대 · 한국콘텐츠학회 · 군산대학교 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2023-kocon-85.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 2"></button><button type="button" aria-haspopup="dialog" aria-label="4번째 사진 확대 · 한국콘텐츠학회 · 군산대학교 행사 사진 4"><img decoding="async" loading="lazy" src="assets/photos/2023-kocon-87.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 4"></button><button type="button" aria-haspopup="dialog" aria-label="5번째 사진 확대 · 한국콘텐츠학회 · 군산대학교 행사 사진 5"><img decoding="async" loading="lazy" src="assets/photos/2023-kocon-88.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 5"></button><button type="button" aria-haspopup="dialog" aria-label="6번째 사진 확대 · 한국콘텐츠학회 · 군산대학교 행사 사진 6"><img decoding="async" loading="lazy" src="assets/photos/2023-kocon-89.jpg" alt="한국콘텐츠학회 · 군산대학교 행사 사진 6"></button></template>
-    </article><article class="album-event" data-album-year="2022">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;제주&quot;,&quot;lat&quot;:33.42,&quot;lng&quot;:126.53}" data-album-year="2022">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2022-iccc-92.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 2장</span></span>
-        <span class="album-title">ICCC 2022 · 제주</span><span class="album-date">2022.12.21–23</span>
+        <span class="album-title">ICCC 2022 · 제주</span><span class="album-date">2022.12.21–23</span><span class="album-place"> · 제주</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · ICCC 2022 · 제주 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2022-iccc-92.jpg" alt="ICCC 2022 · 제주 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · ICCC 2022 · 제주 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2022-iccc-93.jpg" alt="ICCC 2022 · 제주 행사 사진 2"></button></template>
-    </article><article class="album-event" data-album-year="2022">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;대전&quot;,&quot;lat&quot;:36.35,&quot;lng&quot;:127.38}" data-album-year="2022">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2022-kdbc-94.png" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 2장</span></span>
-        <span class="album-title">한국데이터베이스학술대회 · 대전</span><span class="album-date">2022.11.04–05</span>
+        <span class="album-title">한국데이터베이스학술대회 · 대전</span><span class="album-date">2022.11.04–05</span><span class="album-place"> · 대전</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 한국데이터베이스학술대회 · 대전 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2022-kdbc-94.png" alt="한국데이터베이스학술대회 · 대전 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 한국데이터베이스학술대회 · 대전 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2022-kdbc-95.png" alt="한국데이터베이스학술대회 · 대전 행사 사진 2"></button></template>
-    </article><article class="album-event" data-album-year="2022">
+    </article><article class="album-event" data-place="{&quot;country&quot;:&quot;대한민국&quot;,&quot;city&quot;:&quot;창원&quot;,&quot;lat&quot;:35.24,&quot;lng&quot;:128.69}" data-album-year="2022">
       <button class="album-cover" type="button" aria-haspopup="dialog" aria-controls="event-view">
         <span class="album-image"><img loading="lazy" decoding="async" src="assets/photos/2022-graduation-90.jpg" alt="">
           <span class="album-size"><svg aria-hidden="true" class="i i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 1V19q0 1-1 1H3q-1 0-1-1V7.5q0-1 1-1ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/></svg> 2장</span></span>
-        <span class="album-title">2022년 졸업식</span><span class="album-date">2022</span>
+        <span class="album-title">2022년 졸업식</span><span class="album-date">2022</span><span class="album-place"> · 창원</span>
       </button>
       <template><button type="button" aria-haspopup="dialog" aria-label="1번째 사진 확대 · 2022년 졸업식 행사 사진 1"><img decoding="async" loading="lazy" src="assets/photos/2022-graduation-90.jpg" alt="2022년 졸업식 행사 사진 1"></button><button type="button" aria-haspopup="dialog" aria-label="2번째 사진 확대 · 2022년 졸업식 행사 사진 2"><img decoding="async" loading="lazy" src="assets/photos/2022-graduation-91.jpg" alt="2022년 졸업식 행사 사진 2"></button></template>
     </article></div>
