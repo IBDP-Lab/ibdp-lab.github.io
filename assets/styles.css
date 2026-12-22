@@ -208,7 +208,11 @@ input::placeholder,textarea::placeholder{color:#768398;font-weight:430}
 .note-row{margin-top:46px;background:var(--pale);padding:24px 28px;border-radius:14px}
 .note-row b{font-size:20px}
 .papers article,.projects>div{display:grid;gap:20px;padding:21px 0;grid-template-columns:72px minmax(0,1fr) auto}
-.pub-year{font-size:20px;font-weight:700;letter-spacing:-.015em;line-height:1.35}
+@media(min-width:721px){.papers article{grid-template-columns:122px minmax(0,1fr) auto}}
+.result-date{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0;font-variant-numeric:tabular-nums;line-height:1.5}
+.result-date time{white-space:nowrap}
+.result-date small{display:block;flex-basis:100%;font-size:12px;font-weight:520;color:var(--sub)}
+.pub-year{font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.35}
 .area-meta{font-size:14px;font-weight:640;color:var(--blue)}
 .papers h3{font-size:19px;font-weight:660;letter-spacing:-.025em;line-height:1.46;margin:4px 0 6px}
 .papers p,.projects p{color:var(--sub);font-size:15px}
@@ -619,12 +623,17 @@ code{font-size:.92em}
 .member-entries li{padding:14px 12px}
 .member-entries h5{font-size:16px;font-weight:630;text-wrap:pretty}
 @media(min-width:1050px),(min-width:600px) and (max-width:850px){
-  .member-entries li:has(.entry-meta){display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px}
+  .member-entries li:has(.entry-meta){display:grid;grid-template-columns:98px minmax(0,1fr);column-gap:12px}
   .member-entries li:has(.entry-meta)>:not(.entry-meta){grid-column:2}
-  .member-entries .entry-meta{align-self:start;margin:1px 0 0}
-  .member-entries .entry-meta span{width:100%;text-align:center;padding-inline:4px}
+  .member-entries .entry-meta{grid-row:1 / span 5;align-self:start;margin:1px 0 0;flex-direction:column;align-items:flex-start;gap:5px}
+  .member-entries .entry-meta .result-date{font-size:13.5px;letter-spacing:-.025em}
 }
-.entry-meta{margin-bottom:5px}
+.entry-meta{margin-bottom:5px;flex-wrap:wrap}
+@media(max-width:720px){
+  .result-group .papers article{grid-template-columns:minmax(0,1fr) auto}
+  .papers .result-links{flex-wrap:wrap;max-width:51vw;justify-content:flex-end;gap:6px 10px;align-items:center}
+  .pub-year{font-size:15px}
+}
 .entry-meta:empty{display:none}
 /* Type-first research output */
 .result-tools{scroll-margin-top:calc(var(--header) + 18px)}

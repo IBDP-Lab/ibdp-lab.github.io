@@ -15,12 +15,17 @@ const Works = (() => {
     } catch { return false; }
   }
 
+  function validStamp(stamp) {
+    if (typeof stamp!=='string'||!/^\d{4}-(0[1-9]|1[0-2])(-\d{2})?$/.test(stamp)) return false;
+    return stamp.length===7 || (Number.isFinite(Date.parse(stamp)) && new Date(stamp).toISOString().slice(0,10)===stamp);
+  }
+
   function validate(work) {
     for (const [key, name, limit] of [['title','제목',90], ['authors','참여자',180], ['summary','소개',240]]) {
       if (typeof work[key] !== 'string' || !work[key].trim() || work[key].length > limit)
         throw Error(`${name} 항목을 1~${limit}자로 입력해 주세요.`);
     }
-    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(work.date)) throw Error('공개 월을 YYYY-MM 형식으로 입력해 주세요.');
+    if (!validStamp(work.date)) throw Error('공개일을 YYYY-MM 또는 YYYY-MM-DD 형식으로 입력해 주세요.');
     if (!work.links || typeof work.links !== 'object' || !Object.keys(work.links).length)
       throw Error('공개 링크를 하나 이상 입력해 주세요.');
     for (const [key, value] of Object.entries(work.links)) {
@@ -77,12 +82,12 @@ const Works = (() => {
     if (links.project && new URL(links.project).hostname === 'github.com') tags.push('github');
     const titleIcon = icon[type] || (type === 'project' && tags.includes('github') ? icon.github : icon.poster);
     return `<article class="work work-${type}" data-item data-type="${tags.join(' ')}" data-year="${date.slice(0,4)}">
-      <div class="work-meta"><span class="platform">${titleIcon}${labels[type]}</span><time datetime="${date}">${date.replace('-','.')}</time></div>
+      <div class="work-meta"><span class="platform">${titleIcon}${labels[type]}</span><time datetime="${date}">${date.replaceAll('-','.')}</time></div>
       <div class="work-text"><h3>${escape(title)}</h3><div class="authors">${escape(authors).replace(/,\s*/g,' · ')}</div>
       <p>${escape(summary)}</p>${metrics(links)}</div>
       <div class="sources">${keys.map(key => sourceLink(key, links[key], title)).join('')}</div>
     </article>`;
   }
-  return { escape, labels, validate, card, https, metrics };
+  return { escape, labels, validStamp, validate, card, https, metrics };
 })();
 if (typeof module !== 'undefined') module.exports = Works;
