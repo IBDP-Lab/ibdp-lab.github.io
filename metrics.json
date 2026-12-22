@@ -132,11 +132,11 @@
     "date": "2026-12-22"
   },
   "model:DokHee/jinsoo-llm-1b-korean": {
-    "count": 37,
+    "count": 41,
     "date": "2026-12-22"
   },
   "model:IBDPLab/EXAONE-4.0-1.2B-W4A16-GPTQ": {
-    "count": 12,
+    "count": 11,
     "date": "2026-12-22"
   },
   "model:IBDPLab/EXAONE-4.0-1.2B-W4A16-GPTQ-FP8KV": {
