@@ -33,18 +33,73 @@
       start=null;
     });
   }
-  const gallery=document.querySelector('.gallery');
-  if(gallery && gallery.querySelector('[data-step]')){
-    const photos=gallery.querySelectorAll('figure');
-    let active=0;
-    bindPhotos(gallery,step=>{
-      photos[active].setAttribute('aria-hidden','true');
-      active=(active+step+photos.length)%photos.length;
-      const current=photos[active].querySelector('img');
-      if(!current.hasAttribute('src'))current.src=current.dataset.src;
-      photos[active].setAttribute('aria-hidden','false');
-      gallery.querySelector('#slide-index').textContent=String(active+1).padStart(2,'0');
+  const album=document.querySelector('#album');
+  if(album){
+    const filters=[...album.querySelectorAll('[data-album-filter]')];
+    const cards=[...album.querySelectorAll('.album-event')];
+    const more=album.querySelector('.album-more'),batch=6;
+    const view=album.querySelector('.event-view'),grid=view.querySelector('.event-photos');
+    const lightbox=album.querySelector('.lightbox'),image=lightbox.querySelector('img');
+    let year='',limit=batch,images=[],active=0;
+    function filter(){
+      let count=0,photos=0;
+      for(const card of cards){
+        const match=!year||card.dataset.albumYear===year;
+        if(match){
+          count++;
+          photos+=card.querySelector('template').content.childElementCount;
+        }
+        card.hidden=!match||count>limit;
+      }
+      more.hidden=count<=limit;
+      for(const btn of filters)btn.setAttribute('aria-pressed',btn.dataset.albumFilter===year);
+      album.querySelector('.album-count').textContent=`행사 ${count}개 · 사진 ${photos}장`;
+    }
+    for(const btn of filters)btn.onclick=()=>{
+      year=btn.dataset.albumFilter;
+      limit=batch;
+      filter();
+    };
+    more.onclick=()=>{
+      const first=cards.filter(c=>!year||c.dataset.albumYear===year)[limit];
+      limit+=batch;
+      filter();
+      first?.querySelector('button').focus({preventScroll:true});
+    };
+    filter();
+    function display(index){
+      active=(index+images.length)%images.length;
+      const photo=images[active];
+      image.src=photo.src;image.alt=photo.alt;
+      lightbox.querySelector('b').textContent=view.querySelector('h3').textContent;
+      lightbox.querySelector('.photo-info span').textContent=`${active+1} / ${images.length}`;
+    }
+    for(const card of cards){
+      card.querySelector('.album-cover').onclick=()=>{
+        grid.replaceChildren(document.importNode(card.querySelector('template').content,true));
+        images=[...grid.querySelectorAll('img')];
+        view.querySelector('h3').textContent=card.querySelector('.album-title').textContent;
+        view.querySelector('.event-heading span').textContent=card.querySelector('.album-date').textContent+' · 사진 '+images.length+'장';
+        for(const btn of lightbox.querySelectorAll('[data-step]'))btn.hidden=images.length<2;
+        view.showModal();
+        view.scrollTop=0;
+      };
+    }
+    grid.onclick=ev=>{
+      const thumb=ev.target.closest('button');
+      if(!thumb)return;
+      display(images.indexOf(thumb.querySelector('img')));
+      lightbox.showModal();
+    };
+    bindPhotos(lightbox,step=>display(active+step));
+    view.querySelector('.event-close').onclick=()=>view.close();
+    lightbox.querySelector('.close-photo').onclick=()=>lightbox.close();
+    for(const modal of [view,lightbox])modal.addEventListener('click',ev=>{
+      if(ev.target!==modal)return;
+      const r=modal.getBoundingClientRect();
+      if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)modal.close();
     });
+    view.addEventListener('close',()=>{if(!view.open){grid.replaceChildren();images=[];}});
   }
   const wall=document.querySelector('.photo-wall');
   if(wall){
