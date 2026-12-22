@@ -123,6 +123,10 @@
     "count": 37,
     "date": "2026-12-22"
   },
+  "model:IBDPLab/EXAONE-4.0-1.2B-W4A16-GPTQ": {
+    "count": 12,
+    "date": "2026-12-22"
+  },
   "model:IBDPLab/EXAONE-4.0-1.2B-W4A16-GPTQ-FP8KV": {
     "count": 13,
     "date": "2026-12-22"
